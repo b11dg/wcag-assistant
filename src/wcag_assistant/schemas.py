@@ -10,11 +10,20 @@ from enum import StrEnum
 
 
 class Locale(StrEnum):
-    """Locales supported by the assistant (v1)."""
+    """Locales supported by the assistant (v1).
+
+    ``ua`` is the project's internal locale key for Ukrainian. For the HTML
+    ``lang`` attribute the BCP-47 tag is ``uk`` (see :attr:`html_lang`).
+    """
 
     RU = "ru"
-    UK = "uk"
+    UA = "ua"
     EN = "en"
+
+    @property
+    def html_lang(self) -> str:
+        """BCP-47 tag used in the HTML ``lang`` attribute."""
+        return "uk" if self is Locale.UA else self.value
 
 
 SUPPORTED_LOCALES: frozenset[Locale] = frozenset(Locale)

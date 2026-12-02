@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     rerank_model: str = "ms-marco-MiniLM-L-12-v2"
 
     # Localization.
-    supported_locales: str = "ru,uk,en"
+    supported_locales: str = "ru,ua,en"
     default_locale: Locale = Locale.RU
 
     # Retrieval.

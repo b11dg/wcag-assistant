@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "wcag-assistant"
 version = "0.1.0"
-description = "Multilingual (RU/UK/EN) accessibility assistant grounded in WCAG 2.2"
+description = "Multilingual (RU/UA/EN) accessibility assistant grounded in WCAG 2.2"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
