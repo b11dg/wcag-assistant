@@ -1,0 +1,523 @@
+{
+  "generated": "2026-12-02",
+  "repo": "w3c/wcag",
+  "ref": "2766fae25fc8286f60181d655115cba054b797e1",
+  "understanding": {
+    "non-text-content": {
+      "sc_id": "1.1.1",
+      "version": "20",
+      "path": "understanding/20/non-text-content.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/non-text-content.html"
+    },
+    "audio-only-and-video-only-prerecorded": {
+      "sc_id": "1.2.1",
+      "version": "20",
+      "path": "understanding/20/audio-only-and-video-only-prerecorded.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/audio-only-and-video-only-prerecorded.html"
+    },
+    "captions-prerecorded": {
+      "sc_id": "1.2.2",
+      "version": "20",
+      "path": "understanding/20/captions-prerecorded.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/captions-prerecorded.html"
+    },
+    "audio-description-or-media-alternative-prerecorded": {
+      "sc_id": "1.2.3",
+      "version": "20",
+      "path": "understanding/20/audio-description-or-media-alternative-prerecorded.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/audio-description-or-media-alternative-prerecorded.html"
+    },
+    "captions-live": {
+      "sc_id": "1.2.4",
+      "version": "20",
+      "path": "understanding/20/captions-live.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/captions-live.html"
+    },
+    "audio-description-prerecorded": {
+      "sc_id": "1.2.5",
+      "version": "20",
+      "path": "understanding/20/audio-description-prerecorded.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/audio-description-prerecorded.html"
+    },
+    "sign-language-prerecorded": {
+      "sc_id": "1.2.6",
+      "version": "20",
+      "path": "understanding/20/sign-language-prerecorded.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/sign-language-prerecorded.html"
+    },
+    "extended-audio-description-prerecorded": {
+      "sc_id": "1.2.7",
+      "version": "20",
+      "path": "understanding/20/extended-audio-description-prerecorded.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/extended-audio-description-prerecorded.html"
+    },
+    "media-alternative-prerecorded": {
+      "sc_id": "1.2.8",
+      "version": "20",
+      "path": "understanding/20/media-alternative-prerecorded.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/media-alternative-prerecorded.html"
+    },
+    "audio-only-live": {
+      "sc_id": "1.2.9",
+      "version": "20",
+      "path": "understanding/20/audio-only-live.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/audio-only-live.html"
+    },
+    "info-and-relationships": {
+      "sc_id": "1.3.1",
+      "version": "20",
+      "path": "understanding/20/info-and-relationships.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/info-and-relationships.html"
+    },
+    "meaningful-sequence": {
+      "sc_id": "1.3.2",
+      "version": "20",
+      "path": "understanding/20/meaningful-sequence.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/meaningful-sequence.html"
+    },
+    "sensory-characteristics": {
+      "sc_id": "1.3.3",
+      "version": "20",
+      "path": "understanding/20/sensory-characteristics.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/sensory-characteristics.html"
+    },
+    "orientation": {
+      "sc_id": "1.3.4",
+      "version": "21",
+      "path": "understanding/21/orientation.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/orientation.html"
+    },
+    "identify-input-purpose": {
+      "sc_id": "1.3.5",
+      "version": "21",
+      "path": "understanding/21/identify-input-purpose.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/identify-input-purpose.html"
+    },
+    "identify-purpose": {
+      "sc_id": "1.3.6",
+      "version": "21",
+      "path": "understanding/21/identify-purpose.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/identify-purpose.html"
+    },
+    "use-of-color": {
+      "sc_id": "1.4.1",
+      "version": "20",
+      "path": "understanding/20/use-of-color.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/use-of-color.html"
+    },
+    "audio-control": {
+      "sc_id": "1.4.2",
+      "version": "20",
+      "path": "understanding/20/audio-control.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/audio-control.html"
+    },
+    "contrast-minimum": {
+      "sc_id": "1.4.3",
+      "version": "20",
+      "path": "understanding/20/contrast-minimum.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/contrast-minimum.html"
+    },
+    "resize-text": {
+      "sc_id": "1.4.4",
+      "version": "20",
+      "path": "understanding/20/resize-text.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/resize-text.html"
+    },
+    "images-of-text": {
+      "sc_id": "1.4.5",
+      "version": "20",
+      "path": "understanding/20/images-of-text.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/images-of-text.html"
+    },
+    "contrast-enhanced": {
+      "sc_id": "1.4.6",
+      "version": "20",
+      "path": "understanding/20/contrast-enhanced.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/contrast-enhanced.html"
+    },
+    "low-or-no-background-audio": {
+      "sc_id": "1.4.7",
+      "version": "20",
+      "path": "understanding/20/low-or-no-background-audio.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/low-or-no-background-audio.html"
+    },
+    "visual-presentation": {
+      "sc_id": "1.4.8",
+      "version": "20",
+      "path": "understanding/20/visual-presentation.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/visual-presentation.html"
+    },
+    "images-of-text-no-exception": {
+      "sc_id": "1.4.9",
+      "version": "20",
+      "path": "understanding/20/images-of-text-no-exception.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/images-of-text-no-exception.html"
+    },
+    "reflow": {
+      "sc_id": "1.4.10",
+      "version": "21",
+      "path": "understanding/21/reflow.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/reflow.html"
+    },
+    "non-text-contrast": {
+      "sc_id": "1.4.11",
+      "version": "21",
+      "path": "understanding/21/non-text-contrast.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/non-text-contrast.html"
+    },
+    "text-spacing": {
+      "sc_id": "1.4.12",
+      "version": "21",
+      "path": "understanding/21/text-spacing.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/text-spacing.html"
+    },
+    "content-on-hover-or-focus": {
+      "sc_id": "1.4.13",
+      "version": "21",
+      "path": "understanding/21/content-on-hover-or-focus.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/content-on-hover-or-focus.html"
+    },
+    "keyboard": {
+      "sc_id": "2.1.1",
+      "version": "20",
+      "path": "understanding/20/keyboard.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/keyboard.html"
+    },
+    "no-keyboard-trap": {
+      "sc_id": "2.1.2",
+      "version": "20",
+      "path": "understanding/20/no-keyboard-trap.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/no-keyboard-trap.html"
+    },
+    "keyboard-no-exception": {
+      "sc_id": "2.1.3",
+      "version": "20",
+      "path": "understanding/20/keyboard-no-exception.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/keyboard-no-exception.html"
+    },
+    "character-key-shortcuts": {
+      "sc_id": "2.1.4",
+      "version": "21",
+      "path": "understanding/21/character-key-shortcuts.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/character-key-shortcuts.html"
+    },
+    "timing-adjustable": {
+      "sc_id": "2.2.1",
+      "version": "20",
+      "path": "understanding/20/timing-adjustable.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/timing-adjustable.html"
+    },
+    "pause-stop-hide": {
+      "sc_id": "2.2.2",
+      "version": "20",
+      "path": "understanding/20/pause-stop-hide.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/pause-stop-hide.html"
+    },
+    "no-timing": {
+      "sc_id": "2.2.3",
+      "version": "20",
+      "path": "understanding/20/no-timing.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/no-timing.html"
+    },
+    "interruptions": {
+      "sc_id": "2.2.4",
+      "version": "20",
+      "path": "understanding/20/interruptions.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/interruptions.html"
+    },
+    "re-authenticating": {
+      "sc_id": "2.2.5",
+      "version": "20",
+      "path": "understanding/20/re-authenticating.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/re-authenticating.html"
+    },
+    "timeouts": {
+      "sc_id": "2.2.6",
+      "version": "21",
+      "path": "understanding/21/timeouts.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/timeouts.html"
+    },
+    "three-flashes-or-below-threshold": {
+      "sc_id": "2.3.1",
+      "version": "20",
+      "path": "understanding/20/three-flashes-or-below-threshold.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/three-flashes-or-below-threshold.html"
+    },
+    "three-flashes": {
+      "sc_id": "2.3.2",
+      "version": "20",
+      "path": "understanding/20/three-flashes.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/three-flashes.html"
+    },
+    "animation-from-interactions": {
+      "sc_id": "2.3.3",
+      "version": "21",
+      "path": "understanding/21/animation-from-interactions.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/animation-from-interactions.html"
+    },
+    "bypass-blocks": {
+      "sc_id": "2.4.1",
+      "version": "20",
+      "path": "understanding/20/bypass-blocks.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/bypass-blocks.html"
+    },
+    "page-titled": {
+      "sc_id": "2.4.2",
+      "version": "20",
+      "path": "understanding/20/page-titled.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/page-titled.html"
+    },
+    "focus-order": {
+      "sc_id": "2.4.3",
+      "version": "20",
+      "path": "understanding/20/focus-order.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/focus-order.html"
+    },
+    "link-purpose-in-context": {
+      "sc_id": "2.4.4",
+      "version": "20",
+      "path": "understanding/20/link-purpose-in-context.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/link-purpose-in-context.html"
+    },
+    "multiple-ways": {
+      "sc_id": "2.4.5",
+      "version": "20",
+      "path": "understanding/20/multiple-ways.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/multiple-ways.html"
+    },
+    "headings-and-labels": {
+      "sc_id": "2.4.6",
+      "version": "20",
+      "path": "understanding/20/headings-and-labels.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/headings-and-labels.html"
+    },
+    "focus-visible": {
+      "sc_id": "2.4.7",
+      "version": "20",
+      "path": "understanding/20/focus-visible.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/focus-visible.html"
+    },
+    "location": {
+      "sc_id": "2.4.8",
+      "version": "20",
+      "path": "understanding/20/location.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/location.html"
+    },
+    "link-purpose-link-only": {
+      "sc_id": "2.4.9",
+      "version": "20",
+      "path": "understanding/20/link-purpose-link-only.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/link-purpose-link-only.html"
+    },
+    "section-headings": {
+      "sc_id": "2.4.10",
+      "version": "20",
+      "path": "understanding/20/section-headings.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/section-headings.html"
+    },
+    "focus-not-obscured-minimum": {
+      "sc_id": "2.4.11",
+      "version": "22",
+      "path": "understanding/22/focus-not-obscured-minimum.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/focus-not-obscured-minimum.html"
+    },
+    "focus-not-obscured-enhanced": {
+      "sc_id": "2.4.12",
+      "version": "22",
+      "path": "understanding/22/focus-not-obscured-enhanced.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/focus-not-obscured-enhanced.html"
+    },
+    "focus-appearance": {
+      "sc_id": "2.4.13",
+      "version": "22",
+      "path": "understanding/22/focus-appearance.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/focus-appearance.html"
+    },
+    "pointer-gestures": {
+      "sc_id": "2.5.1",
+      "version": "21",
+      "path": "understanding/21/pointer-gestures.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/pointer-gestures.html"
+    },
+    "pointer-cancellation": {
+      "sc_id": "2.5.2",
+      "version": "21",
+      "path": "understanding/21/pointer-cancellation.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/pointer-cancellation.html"
+    },
+    "label-in-name": {
+      "sc_id": "2.5.3",
+      "version": "21",
+      "path": "understanding/21/label-in-name.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/label-in-name.html"
+    },
+    "motion-actuation": {
+      "sc_id": "2.5.4",
+      "version": "21",
+      "path": "understanding/21/motion-actuation.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/motion-actuation.html"
+    },
+    "target-size-enhanced": {
+      "sc_id": "2.5.5",
+      "version": "21",
+      "path": "understanding/21/target-size-enhanced.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/target-size-enhanced.html"
+    },
+    "concurrent-input-mechanisms": {
+      "sc_id": "2.5.6",
+      "version": "21",
+      "path": "understanding/21/concurrent-input-mechanisms.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/concurrent-input-mechanisms.html"
+    },
+    "dragging-movements": {
+      "sc_id": "2.5.7",
+      "version": "22",
+      "path": "understanding/22/dragging-movements.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/dragging-movements.html"
+    },
+    "target-size-minimum": {
+      "sc_id": "2.5.8",
+      "version": "22",
+      "path": "understanding/22/target-size-minimum.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/target-size-minimum.html"
+    },
+    "language-of-page": {
+      "sc_id": "3.1.1",
+      "version": "20",
+      "path": "understanding/20/language-of-page.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/language-of-page.html"
+    },
+    "language-of-parts": {
+      "sc_id": "3.1.2",
+      "version": "20",
+      "path": "understanding/20/language-of-parts.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/language-of-parts.html"
+    },
+    "unusual-words": {
+      "sc_id": "3.1.3",
+      "version": "20",
+      "path": "understanding/20/unusual-words.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/unusual-words.html"
+    },
+    "abbreviations": {
+      "sc_id": "3.1.4",
+      "version": "20",
+      "path": "understanding/20/abbreviations.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/abbreviations.html"
+    },
+    "reading-level": {
+      "sc_id": "3.1.5",
+      "version": "20",
+      "path": "understanding/20/reading-level.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/reading-level.html"
+    },
+    "pronunciation": {
+      "sc_id": "3.1.6",
+      "version": "20",
+      "path": "understanding/20/pronunciation.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/pronunciation.html"
+    },
+    "on-focus": {
+      "sc_id": "3.2.1",
+      "version": "20",
+      "path": "understanding/20/on-focus.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/on-focus.html"
+    },
+    "on-input": {
+      "sc_id": "3.2.2",
+      "version": "20",
+      "path": "understanding/20/on-input.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/on-input.html"
+    },
+    "consistent-navigation": {
+      "sc_id": "3.2.3",
+      "version": "20",
+      "path": "understanding/20/consistent-navigation.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/consistent-navigation.html"
+    },
+    "consistent-identification": {
+      "sc_id": "3.2.4",
+      "version": "20",
+      "path": "understanding/20/consistent-identification.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/consistent-identification.html"
+    },
+    "change-on-request": {
+      "sc_id": "3.2.5",
+      "version": "20",
+      "path": "understanding/20/change-on-request.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/change-on-request.html"
+    },
+    "consistent-help": {
+      "sc_id": "3.2.6",
+      "version": "22",
+      "path": "understanding/22/consistent-help.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/consistent-help.html"
+    },
+    "error-identification": {
+      "sc_id": "3.3.1",
+      "version": "20",
+      "path": "understanding/20/error-identification.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/error-identification.html"
+    },
+    "labels-or-instructions": {
+      "sc_id": "3.3.2",
+      "version": "20",
+      "path": "understanding/20/labels-or-instructions.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/labels-or-instructions.html"
+    },
+    "error-suggestion": {
+      "sc_id": "3.3.3",
+      "version": "20",
+      "path": "understanding/20/error-suggestion.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/error-suggestion.html"
+    },
+    "error-prevention-legal-financial-data": {
+      "sc_id": "3.3.4",
+      "version": "20",
+      "path": "understanding/20/error-prevention-legal-financial-data.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/error-prevention-legal-financial-data.html"
+    },
+    "help": {
+      "sc_id": "3.3.5",
+      "version": "20",
+      "path": "understanding/20/help.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/help.html"
+    },
+    "error-prevention-all": {
+      "sc_id": "3.3.6",
+      "version": "20",
+      "path": "understanding/20/error-prevention-all.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/error-prevention-all.html"
+    },
+    "redundant-entry": {
+      "sc_id": "3.3.7",
+      "version": "22",
+      "path": "understanding/22/redundant-entry.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/redundant-entry.html"
+    },
+    "accessible-authentication-minimum": {
+      "sc_id": "3.3.8",
+      "version": "22",
+      "path": "understanding/22/accessible-authentication-minimum.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/accessible-authentication-minimum.html"
+    },
+    "accessible-authentication-enhanced": {
+      "sc_id": "3.3.9",
+      "version": "22",
+      "path": "understanding/22/accessible-authentication-enhanced.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/22/accessible-authentication-enhanced.html"
+    },
+    "name-role-value": {
+      "sc_id": "4.1.2",
+      "version": "20",
+      "path": "understanding/20/name-role-value.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/20/name-role-value.html"
+    },
+    "status-messages": {
+      "sc_id": "4.1.3",
+      "version": "21",
+      "path": "understanding/21/status-messages.html",
+      "url": "https://raw.githubusercontent.com/w3c/wcag/2766fae25fc8286f60181d655115cba054b797e1/understanding/21/status-messages.html"
+    }
+  }
+}
