@@ -3,7 +3,7 @@
 
 help:
 	@echo "install      Install core runtime + dev dependencies"
-	@echo "install-all  Install core + dev + all extras (ingest, llm, retrieval)"
+	@echo "install-all  Install core + dev + all extras (llm, retrieval)"
 	@echo "lint         Run ruff lint checks"
 	@echo "format       Run ruff formatter"
 	@echo "test         Run the test suite"

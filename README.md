@@ -30,7 +30,7 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 
 Python 3.12, pydantic v2, FastAPI, LanceDB, fastembed, Flashrank, React +
 TypeScript + Vite. Тяжёлые ML-зависимости вынесены в опциональные extras
-(`ingest`, `llm`, `retrieval`).
+(`llm`, `retrieval`).
 
 ## Быстрый старт
 
@@ -109,8 +109,8 @@ not contain the answer, it says so. **Status: M0–M1 (scaffold and corpus inges
 ## Stack
 
 Python 3.12, pydantic v2, FastAPI, LanceDB, fastembed, Flashrank, React +
-TypeScript + Vite. Heavy ML dependencies live in optional extras (`ingest`,
-`llm`, `retrieval`).
+TypeScript + Vite. Heavy ML dependencies live in optional extras (`llm`,
+`retrieval`).
 
 ## Quick start
 

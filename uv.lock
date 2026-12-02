@@ -1202,18 +1202,16 @@ name = "wcag-assistant"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "beautifulsoup4" },
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "lxml" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
 [package.optional-dependencies]
-ingest = [
-    { name = "beautifulsoup4" },
-    { name = "lxml" },
-]
 llm = [
     { name = "openai" },
     { name = "tenacity" },
@@ -1236,13 +1234,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "beautifulsoup4", marker = "extra == 'ingest'", specifier = "==4.15.0" },
+    { name = "beautifulsoup4", specifier = "==4.15.0" },
     { name = "fastapi", specifier = "==0.165.0" },
     { name = "fastembed", marker = "extra == 'retrieval'", specifier = "==0.9.1" },
     { name = "flashrank", marker = "extra == 'retrieval'", specifier = "==0.2.10" },
     { name = "httpx", specifier = "==0.28.1" },
     { name = "lancedb", marker = "extra == 'retrieval'", specifier = "==0.25.3" },
-    { name = "lxml", marker = "extra == 'ingest'", specifier = "==6.1.3" },
+    { name = "lxml", specifier = "==6.1.3" },
     { name = "onnxruntime", marker = "extra == 'retrieval'", specifier = "==1.23.2" },
     { name = "openai", marker = "extra == 'llm'", specifier = "==3.55.1" },
     { name = "pydantic", specifier = "==2.14.3" },
@@ -1251,7 +1249,7 @@ requires-dist = [
     { name = "tenacity", marker = "extra == 'llm'", specifier = "==9.2.1" },
     { name = "uvicorn", extras = ["standard"], specifier = "==0.54.0" },
 ]
-provides-extras = ["llm", "ingest", "retrieval"]
+provides-extras = ["llm", "retrieval"]
 
 [package.metadata.requires-dev]
 dev = [
