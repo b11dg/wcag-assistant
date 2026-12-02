@@ -52,6 +52,26 @@ def test_ukrainian_maps_to_bcp47_html_lang() -> None:
     assert Locale.RU.html_lang == "ru"
 
 
+def test_safety_and_limit_defaults() -> None:
+    settings = Settings(_env_file=None)
+
+    assert settings.max_question_chars == 500
+    assert settings.max_context_tokens == 3500
+    assert settings.max_output_tokens == 500
+    assert settings.max_body_bytes == 16384
+    assert settings.rate_limit_per_minute == 20
+    assert settings.llm_temperature == 0.1
+
+
+def test_invalid_limits_rejected() -> None:
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, max_question_chars=0)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, max_output_tokens=0)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, llm_temperature=3.0)
+
+
 def test_rerank_top_n_must_not_exceed_retrieve_k() -> None:
     with pytest.raises(ValidationError):
         Settings(_env_file=None, retrieve_k=5, rerank_top_n=10)

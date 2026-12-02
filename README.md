@@ -23,6 +23,8 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 - Гибридный поиск (векторы + BM25), слияние RRF и реранкинг.
 - Цитаты, проверяемые кодом по найденным фрагментам.
 - Потоковый API (SSE) и доступный веб-интерфейс.
+- Только по теме WCAG: произвольные запросы и попытки prompt injection отклоняются;
+  жёсткие лимиты входа/выхода и rate limit.
 
 ## Стек
 
@@ -94,6 +96,8 @@ not contain the answer, it says so. **Status: M0 scaffold.**
 - Hybrid retrieval (vectors + BM25), RRF fusion and reranking.
 - Code-validated citations against retrieved chunks.
 - Streaming API (SSE) and an accessible web UI.
+- WCAG-only scope: arbitrary requests and prompt-injection attempts are refused;
+  strict input/output limits and rate limiting.
 
 ## Stack
 

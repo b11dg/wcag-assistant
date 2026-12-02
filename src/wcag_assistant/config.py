@@ -50,6 +50,14 @@ class Settings(BaseSettings):
     refuse_below_score: float = 0.0
     enable_query_rewrite: bool = False
 
+    # Input/output limits (tokens, characters, bytes).
+    max_question_chars: int = Field(default=500, gt=0)
+    max_context_tokens: int = Field(default=3500, gt=0)
+    max_output_tokens: int = Field(default=500, gt=0)
+    max_body_bytes: int = Field(default=16384, gt=0)
+    rate_limit_per_minute: int = Field(default=20, gt=0)
+    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
+
     # Observability (optional).
     langfuse_public_key: str = ""
     langfuse_secret_key: SecretStr = SecretStr("")
