@@ -1,19 +1,21 @@
 # WCAG/ARIA Assistant
 
 Многоязычный ассистент по доступности для разработчиков. Отвечает на вопросы о
-WCAG 2.2 на **русском**, **украинском** или **английском** языке, опирается только
-на официальные материалы W3C и цитирует конкретные критерии успеха со ссылками.
-Если в источниках ответа нет — честно сообщает об этом.
+WCAG 2.2 на **русском**, **украинском (UA)** или **английском** языке, опирается
+только на официальные материалы W3C и цитирует конкретные критерии успеха со
+ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
 > Статус: этап **M0 (каркас проекта)**. Логика поиска и генерации появится в
 > следующих этапах; сейчас настроены пакет, конфигурация, тесты, линтер и CI.
 
 ## Языки
 
-- Интерфейс и ответы: `ru`, `uk`, `en` (английский — также язык корпуса W3C).
+- Интерфейс и ответы: `ru`, `ua`, `en` (английский — также язык корпуса W3C).
+- `ua` — внутренний код локали для украинского; в атрибуте HTML `lang`
+  используется стандартный BCP-47-тег `uk`.
 - Язык ответа определяется языком вопроса.
-- Набор поддерживаемых локалей задаётся через `SUPPORTED_LOCALES`, локаль по
-  умолчанию — через `DEFAULT_LOCALE`.
+- Набор локалей задаётся через `SUPPORTED_LOCALES`, локаль по умолчанию — через
+  `DEFAULT_LOCALE`.
 
 ## Что умеет (объём v1)
 
@@ -45,8 +47,9 @@ make test
 make install-all
 ```
 
-На Intel macOS часть ML-зависимостей может требовать Docker из-за отсутствия
-готовых колёс `onnxruntime`; см. `docs/` по мере развития проекта.
+На Intel macOS часть ML-зависимостей может требовать Docker: для `onnxruntime`
+нет готовых wheels новее `1.23.2`. В проекте зафиксирована совместимая версия; если
+установка всё же невозможна — используйте Docker.
 
 ## Структура
 
@@ -58,8 +61,11 @@ evals/                golden-набор и eval-харнесс
 frontend/             React + TypeScript интерфейс
 data/raw/             датированные снимки источников W3C
 data/processed/       производные артефакты (в .gitignore)
-docs/                 архитектура и заметки о доступности
+docs/                 архитектура, доступность, структура проекта
 ```
+
+Подробное описание каждой папки и файла — в
+[`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 
 ## Документация W3C и лицензия
 
@@ -69,12 +75,71 @@ docs/                 архитектура и заметки о доступн
 
 ---
 
-## English summary
+# English
 
-A multilingual (RU/UK/EN) accessibility assistant for developers. It answers
+A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
 not contain the answer, it says so. **Status: M0 scaffold.**
 
-Using W3C material is covered in [`NOTICE.md`](NOTICE.md); the code is MIT
-licensed ([`LICENSE`](LICENSE)).
+## Languages
+
+- UI and answers: `ru`, `ua`, `en` (English is also the language of the W3C corpus).
+- `ua` is the project's internal locale key for Ukrainian; the HTML `lang`
+  attribute uses the standard BCP-47 tag `uk`.
+- The answer language follows the question language.
+- Supported locales are configured via `SUPPORTED_LOCALES`, the default via
+  `DEFAULT_LOCALE`.
+
+## Scope (v1)
+
+- Answers based on WCAG 2.2 success criteria and Understanding documents.
+- Hybrid retrieval (vectors + BM25), RRF fusion and reranking.
+- Code-validated citations against retrieved chunks.
+- Streaming API (SSE) and an accessible web UI.
+
+## Stack
+
+Python 3.12, pydantic v2, FastAPI, LanceDB, fastembed, Flashrank, React +
+TypeScript + Vite. Heavy ML dependencies live in optional extras (`ingest`,
+`llm`, `retrieval`).
+
+## Quick start
+
+```bash
+make install
+make lint
+make test
+```
+
+Full dependency set (including ML/retrieval):
+
+```bash
+make install-all
+```
+
+On Intel macOS some ML dependencies may require Docker: there are no `onnxruntime`
+wheels newer than `1.23.2`. The project pins a compatible version; if installation
+is still impossible, use Docker.
+
+## Layout
+
+```
+src/wcag_assistant/   application package (config, schemas, ingest, index,
+                      retrieval, generation, api, i18n)
+tests/                automated tests
+evals/                golden set and evaluation harness
+frontend/             React + TypeScript UI
+data/raw/             dated snapshots of W3C sources
+data/processed/       derived artifacts (gitignored)
+docs/                 architecture, accessibility, project structure
+```
+
+A detailed description of every folder and file is in
+[`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
+
+## W3C material and license
+
+This project uses W3C material (WCAG 2.2 and Understanding). Attribution and terms
+are in [`NOTICE.md`](NOTICE.md). The project code is MIT licensed
+([`LICENSE`](LICENSE)).
