@@ -28,7 +28,7 @@ test:
 	uv run pytest
 
 ingest:
-	uv run python -m wcag_assistant.ingest.fetch
+	uv run python -m wcag_assistant.ingest
 
 index:
 	uv run python -m wcag_assistant.index.build
