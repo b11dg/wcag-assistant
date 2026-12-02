@@ -1,0 +1,55 @@
+{
+  "principles": [
+    {
+      "handle": "Perceivable",
+      "guidelines": [
+        {
+          "handle": "Text Alternatives",
+          "successcriteria": [
+            {
+              "id": "non-text-content",
+              "num": "1.1.1",
+              "handle": "Non-text Content",
+              "level": "A",
+              "versions": ["2.0", "2.1", "2.2"],
+              "title": "All non-text content has a text alternative.",
+              "content": "<p>All <a href=\"#dfn-non-text-content\">non-text content</a> presented to the user has a text alternative.</p><ul><li>Controls</li><li>Time-based media</li></ul>",
+              "details": []
+            },
+            {
+              "id": "parsing",
+              "num": "4.1.1",
+              "handle": "Parsing (Obsolete and removed)",
+              "level": "",
+              "versions": ["2.0", "2.1"],
+              "title": "This criterion is obsolete.",
+              "content": "<p>Obsolete.</p>",
+              "details": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "Understandable",
+      "guidelines": [
+        {
+          "handle": "Predictable",
+          "successcriteria": [
+            {
+              "id": "on-focus",
+              "num": "3.2.1",
+              "handle": "On Focus",
+              "level": "A",
+              "versions": ["2.0", "2.1", "2.2"],
+              "title": "Receiving focus does not initiate a change of context.",
+              "content": "<p>Receiving focus does not initiate a change of context.</p>",
+              "details": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "terms": []
+}

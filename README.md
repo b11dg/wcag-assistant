@@ -5,8 +5,8 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 только на официальные материалы W3C и цитирует конкретные критерии успеха со
 ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
-> Статус: этап **M0 (каркас проекта)**. Логика поиска и генерации появится в
-> следующих этапах; сейчас настроены пакет, конфигурация, тесты, линтер и CI.
+> Статус: этапы **M0–M1** (каркас и ингест корпуса). Логика поиска и генерации
+> появится в следующих этапах; сейчас готовы пакет, конфигурация, корпус, тесты и CI.
 
 ## Языки
 
@@ -53,6 +53,13 @@ make install-all
 нет готовых wheels новее `1.23.2`. В проекте зафиксирована совместимая версия; если
 установка всё же невозможна — используйте Docker.
 
+## Корпус
+
+- Снимок WCAG 2.2: `2026-12-02`; 86 критериев успеха; 783 чанка
+  (89 нормативных, 694 Understanding).
+- Источники, commit W3C и лицензия: [`data/raw/SOURCES.md`](data/raw/SOURCES.md),
+  [`NOTICE.md`](NOTICE.md).
+
 ## Структура
 
 ```
@@ -79,7 +86,7 @@ docs/                 архитектура и доступность
 A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
-not contain the answer, it says so. **Status: M0 scaffold.**
+not contain the answer, it says so. **Status: M0–M1 (scaffold and corpus ingestion).**
 
 ## Languages
 
@@ -122,6 +129,13 @@ make install-all
 On Intel macOS some ML dependencies may require Docker: there are no `onnxruntime`
 wheels newer than `1.23.2`. The project pins a compatible version; if installation
 is still impossible, use Docker.
+
+## Corpus
+
+- WCAG 2.2 snapshot: `2026-12-02`; 86 success criteria; 783 chunks
+  (89 normative, 694 Understanding).
+- Sources, W3C commit and license: [`data/raw/SOURCES.md`](data/raw/SOURCES.md),
+  [`NOTICE.md`](NOTICE.md).
 
 ## Layout
 
