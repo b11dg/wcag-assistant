@@ -61,11 +61,8 @@ evals/                golden-набор и eval-харнесс
 frontend/             React + TypeScript интерфейс
 data/raw/             датированные снимки источников W3C
 data/processed/       производные артефакты (в .gitignore)
-docs/                 архитектура, доступность, структура проекта
+docs/                 архитектура и доступность
 ```
-
-Подробное описание каждой папки и файла — в
-[`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 
 ## Документация W3C и лицензия
 
@@ -132,11 +129,8 @@ evals/                golden set and evaluation harness
 frontend/             React + TypeScript UI
 data/raw/             dated snapshots of W3C sources
 data/processed/       derived artifacts (gitignored)
-docs/                 architecture, accessibility, project structure
+docs/                 architecture and accessibility
 ```
-
-A detailed description of every folder and file is in
-[`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 
 ## W3C material and license
 

@@ -26,5 +26,6 @@ frontend/dist/
 # OS / editor
 .DS_Store
 
-# Internal working document (not part of the repository)
+# Personal working notes (not part of the repository)
 PLAN.md
+docs/PROJECT_STRUCTURE.md
