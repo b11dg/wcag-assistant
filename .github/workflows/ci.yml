@@ -7,6 +7,9 @@ on:
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    env:
+      FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/fastembed
+      FLASHRANK_CACHE_DIR: ${{ github.workspace }}/.cache/flashrank
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -24,6 +27,21 @@ jobs:
 
       - name: Check formatting
         run: uv run ruff format --check .
+
+      - name: Cache embedding and rerank models
+        uses: actions/cache@v5
+        with:
+          path: .cache
+          key: models-${{ runner.os }}-${{ hashFiles('pyproject.toml', 'uv.lock') }}
+
+      - name: Build corpus from the committed snapshot
+        run: uv run python -m wcag_assistant.ingest --no-fetch
+
+      - name: Build the index
+        run: make index
+
+      - name: Retrieval gate
+        run: uv run python -m evals.gate
 
       - name: Test
         run: uv run pytest
