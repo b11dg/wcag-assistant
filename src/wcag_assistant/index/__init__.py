@@ -1,1 +1,1 @@
-"""Package scaffold (implemented in a later milestone)."""
+"""Vector indexing: embeddings and the LanceDB build pipeline."""

@@ -5,8 +5,9 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 только на официальные материалы W3C и цитирует конкретные критерии успеха со
 ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
-> Статус: этапы **M0–M1** (каркас и ингест корпуса). Логика поиска и генерации
-> появится в следующих этапах; сейчас готовы пакет, конфигурация, корпус, тесты и CI.
+> Статус: этапы **M0–M2** (каркас, ингест корпуса, индексация). Логика поиска и
+> генерации появится в следующих этапах; сейчас готовы пакет, конфигурация,
+> корпус, векторный индекс, тесты и CI.
 
 ## Языки
 
@@ -43,20 +44,26 @@ make lint
 make test
 ```
 
-Полный набор зависимостей (включая ML/retrieval):
+Полный набор зависимостей (включая ML/retrieval) и сборка индекса:
 
 ```bash
 make install-all
+make ingest   # корпус W3C -> data/processed/chunks.jsonl
+make index    # эмбеддинги -> data/index/lancedb + data/index/bm25_tokens.json
 ```
 
-На Intel macOS часть ML-зависимостей может требовать Docker: для `onnxruntime`
-нет готовых wheels новее `1.23.2`. В проекте зафиксирована совместимая версия; если
-установка всё же невозможна — используйте Docker.
+На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
+`1.19.2` (у `1.23.2` нет wheels для `macosx_12_0_x86_64`); на остальных
+платформах используется `1.23.2`. Если установка всё же невозможна — используйте
+Docker.
 
 ## Корпус
 
 - Снимок WCAG 2.2: `2026-12-02`; 86 критериев успеха; 783 чанка
   (89 нормативных, 694 Understanding).
+- Индекс: LanceDB `data/index/lancedb`, 783 вектора по 384 измерения
+  (`intfloat/multilingual-e5-small`), около 1.8 MB; токены BM25 —
+  `data/index/bm25_tokens.json`.
 - Источники, commit W3C и лицензия: [`data/raw/SOURCES.md`](data/raw/SOURCES.md),
   [`NOTICE.md`](NOTICE.md).
 
@@ -86,7 +93,8 @@ docs/                 архитектура и доступность
 A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
-not contain the answer, it says so. **Status: M0–M1 (scaffold and corpus ingestion).**
+not contain the answer, it says so. **Status: M0–M2 (scaffold, corpus ingestion,
+indexing).**
 
 ## Languages
 
@@ -120,20 +128,25 @@ make lint
 make test
 ```
 
-Full dependency set (including ML/retrieval):
+Full dependency set (including ML/retrieval) and index build:
 
 ```bash
 make install-all
+make ingest   # W3C corpus -> data/processed/chunks.jsonl
+make index    # embeddings -> data/index/lancedb + data/index/bm25_tokens.json
 ```
 
-On Intel macOS some ML dependencies may require Docker: there are no `onnxruntime`
-wheels newer than `1.23.2`. The project pins a compatible version; if installation
-is still impossible, use Docker.
+On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`
+(`1.23.2` has no `macosx_12_0_x86_64` wheel); other platforms use `1.23.2`. If
+installation is still impossible, use Docker.
 
 ## Corpus
 
 - WCAG 2.2 snapshot: `2026-12-02`; 86 success criteria; 783 chunks
   (89 normative, 694 Understanding).
+- Index: LanceDB `data/index/lancedb`, 783 vectors of 384 dimensions
+  (`intfloat/multilingual-e5-small`), about 1.8 MB; BM25 tokens in
+  `data/index/bm25_tokens.json`.
 - Sources, W3C commit and license: [`data/raw/SOURCES.md`](data/raw/SOURCES.md),
   [`NOTICE.md`](NOTICE.md).
 
