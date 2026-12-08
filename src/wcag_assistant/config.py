@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     llm_api_key: SecretStr = SecretStr("")
     llm_model: str = ""
     judge_model: str = ""
+    llm_timeout_seconds: float = Field(default=30.0, gt=0.0)
 
     # Models.
     embed_model: str = "intfloat/multilingual-e5-small"

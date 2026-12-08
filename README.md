@@ -5,9 +5,9 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 только на официальные материалы W3C и цитирует конкретные критерии успеха со
 ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
-> Статус: этапы **M0–M3** (каркас, ингест корпуса, индексация, гибридный поиск).
-> Логика генерации и API появится в следующих этапах; сейчас готовы пакет,
-> конфигурация, корпус, индекс, гибридный поиск с RRF и реранкингом, тесты и CI.
+> Статус: этапы **M0–M4** (каркас, ингест, индексация, гибридный поиск,
+> генерация с проверяемыми цитатами). API и веб-интерфейс появятся в следующих
+> этапах; сейчас готовы пакет, корпус, индекс, поиск, CLI-чат, тесты и CI.
 
 ## Языки
 
@@ -53,6 +53,9 @@ make index    # эмбеддинги -> data/index/lancedb + data/index/bm25_tok
 
 # проверка гибридного поиска на одном вопросе
 uv run python -m wcag_assistant.retrieval.pipeline "What is the minimum target size?"
+
+# CLI-чат с цитатами (нужны LLM_MODEL и LLM_API_KEY)
+make chat
 ```
 
 На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
@@ -96,8 +99,8 @@ docs/                 архитектура и доступность
 A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
-not contain the answer, it says so. **Status: M0–M3 (scaffold, corpus ingestion,
-indexing, hybrid retrieval).**
+not contain the answer, it says so. **Status: M0–M4 (scaffold, corpus ingestion,
+indexing, hybrid retrieval, grounded answers).**
 
 ## Languages
 
@@ -140,6 +143,9 @@ make index    # embeddings -> data/index/lancedb + data/index/bm25_tokens.json
 
 # sanity-check hybrid retrieval on one question
 uv run python -m wcag_assistant.retrieval.pipeline "What is the minimum target size?"
+
+# cited CLI chat (requires LLM_MODEL and LLM_API_KEY)
+make chat
 ```
 
 On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`

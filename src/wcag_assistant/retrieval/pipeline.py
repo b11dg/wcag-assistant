@@ -28,6 +28,15 @@ from wcag_assistant.schemas import Chunk, RetrievedChunk
 
 
 @runtime_checkable
+class Retriever(Protocol):
+    """Anything that returns ranked chunks for a question."""
+
+    def retrieve(
+        self, question: str, config: RetrievalConfig | None = None
+    ) -> list[RetrievedChunk]: ...
+
+
+@runtime_checkable
 class VectorStore(Protocol):
     """The subset of :class:`LanceVectorStore` the pipeline needs."""
 

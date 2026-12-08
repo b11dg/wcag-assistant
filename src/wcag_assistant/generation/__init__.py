@@ -1,1 +1,1 @@
-"""Package scaffold (implemented in a later milestone)."""
+"""Answer generation: guard, prompts, LLM client, citations and streaming events."""

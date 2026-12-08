@@ -7,9 +7,9 @@ event and source models are added with the API milestone.
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Locale(StrEnum):
@@ -91,3 +91,56 @@ class RetrievedChunk(BaseModel):
     bm25_rank: int | None = None
     fused_score: float = 0.0
     rerank_score: float | None = None
+
+
+class Source(BaseModel):
+    """A numbered source shown to the user and used for citation validation."""
+
+    number: int
+    chunk_id: str
+    sc_id: str
+    sc_title: str
+    level: Level
+    section: str
+    url: str
+    url_understanding: str
+
+
+class Usage(BaseModel):
+    """Token usage reported by the LLM provider."""
+
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+
+
+class RetrievalEvent(BaseModel):
+    type: Literal["retrieval"] = "retrieval"
+    sources: list[Source]
+
+
+class TokenEvent(BaseModel):
+    type: Literal["token"] = "token"
+    text: str
+
+
+class FinalEvent(BaseModel):
+    type: Literal["final"] = "final"
+    text: str
+    sources: list[Source] = []
+    refused: bool = False
+    language: Locale
+    usage: Usage | None = None
+    latency_ms: int = 0
+
+
+class ErrorEvent(BaseModel):
+    type: Literal["error"] = "error"
+    code: str
+    message: str
+
+
+ChatEvent = Annotated[
+    RetrievalEvent | TokenEvent | FinalEvent | ErrorEvent,
+    Field(discriminator="type"),
+]
