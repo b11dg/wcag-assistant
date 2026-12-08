@@ -1,7 +1,7 @@
 """Shared enums and data types.
 
-Locale definitions and the core ingestion records live here. Retrieval and
-chat event models will be added in later milestones.
+Locale definitions, corpus records and retrieved-chunk results live here. Chat
+event and source models are added with the API milestone.
 """
 
 from __future__ import annotations
@@ -75,3 +75,19 @@ class Chunk(BaseModel):
     url_tr: str
     url_understanding: str
     text: str
+
+
+class RetrievedChunk(BaseModel):
+    """A chunk plus the score/rank it received at each retrieval stage.
+
+    ``vector_rank`` and ``bm25_rank`` are 1-based positions in the respective
+    candidate lists, or ``None`` when the ranker did not return the chunk (for
+    example, a criterion forced in by its number). Keeping every stage makes
+    retrieval debuggable and feeds the sources panel in the UI.
+    """
+
+    chunk: Chunk
+    vector_rank: int | None = None
+    bm25_rank: int | None = None
+    fused_score: float = 0.0
+    rerank_score: float | None = None
