@@ -8,6 +8,7 @@ which keeps unit tests and core-only installs light.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Sequence
 from typing import Any, Protocol, runtime_checkable
 
@@ -33,7 +34,8 @@ class FlashrankReranker:
         if ranker is None:
             from flashrank import Ranker
 
-            ranker = Ranker(model_name=model_name, cache_dir=cache_dir or "/tmp")
+            resolved_cache = cache_dir or os.environ.get("FLASHRANK_CACHE_DIR") or "/tmp"
+            ranker = Ranker(model_name=model_name, cache_dir=resolved_cache)
 
         self.model_name = model_name
         self._ranker = ranker

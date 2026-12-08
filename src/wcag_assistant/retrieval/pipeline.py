@@ -57,6 +57,7 @@ class RetrievalConfig:
     use_rerank: bool = True
     use_translation: bool = True
     use_rewrite: bool = False
+    parent_expansion: bool = False
     retrieve_k: int = 20
     rerank_top_n: int = 5
     rrf_k: int = DEFAULT_RRF_K
@@ -105,8 +106,10 @@ class RetrievalPipeline:
             chunk.chunk_id: chunk for chunk in vector_store.all_chunks()
         }
         self._chunks_by_sc: dict[str, list[Chunk]] = defaultdict(list)
+        self._chunks_by_parent: dict[str, list[Chunk]] = defaultdict(list)
         for chunk in self._chunks_by_id.values():
             self._chunks_by_sc[chunk.sc_id].append(chunk)
+            self._chunks_by_parent[chunk.parent_id].append(chunk)
 
     def retrieve(
         self,
@@ -187,7 +190,36 @@ class RetrievalPipeline:
                 )
             )
 
+        if config.parent_expansion:
+            pool = self._expand_parents(pool, config.retrieve_k)
+
         return pool[: config.rerank_top_n]
+
+    def _expand_parents(
+        self,
+        results: Sequence[RetrievedChunk],
+        limit: int,
+    ) -> list[RetrievedChunk]:
+        expanded: list[RetrievedChunk] = []
+        seen: set[str] = set()
+        for result in results:
+            siblings = self._chunks_by_parent.get(result.chunk.parent_id, [result.chunk])
+            for chunk in siblings:
+                if chunk.chunk_id in seen:
+                    continue
+                seen.add(chunk.chunk_id)
+                expanded.append(
+                    result.model_copy(update={"chunk": chunk})
+                    if chunk.chunk_id == result.chunk.chunk_id
+                    else RetrievedChunk(
+                        chunk=chunk,
+                        vector_rank=result.vector_rank,
+                        bm25_rank=result.bm25_rank,
+                        fused_score=result.fused_score,
+                        rerank_score=result.rerank_score,
+                    )
+                )
+        return expanded[:limit]
 
     def _include_forced_chunks(
         self,

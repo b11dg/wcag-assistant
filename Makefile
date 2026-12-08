@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install install-all lint format test ingest index eval chat serve
+.PHONY: help install install-all lint format test ingest index eval eval-chunking eval-gate chat serve
 
 help:
 	@echo "install      Install core runtime + dev dependencies"
@@ -9,7 +9,9 @@ help:
 	@echo "test         Run the test suite"
 	@echo "ingest       Build the corpus from W3C sources (M1)"
 	@echo "index        Build the LanceDB + BM25 index (M2)"
-	@echo "eval         Run the evaluation harness (M5)"
+	@echo "eval         Run the retrieval/answer evaluation harness (M5)"
+	@echo "eval-chunking Run chunking ablations C0-C3 (M5)"
+	@echo "eval-gate    Fail if retrieval hit@5 regressed (M5)"
 	@echo "chat         Terminal chat over the built index (M4)"
 	@echo "serve        Run the FastAPI app with autoreload (M6)"
 
@@ -36,6 +38,12 @@ index:
 
 eval:
 	uv run python -m evals.run_evals
+
+eval-chunking:
+	uv run python -m evals.run_chunking
+
+eval-gate:
+	uv run python -m evals.gate
 
 chat:
 	uv run python -m wcag_assistant.generation

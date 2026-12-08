@@ -1,0 +1,15 @@
+{
+  "config": "D",
+  "split": "test",
+  "n": 14,
+  "hit@5": 0.7857142857142857,
+  "recall@5": 0.75,
+  "mrr": 0.6488095238095238,
+  "tolerance": 0.08,
+  "corpus_snapshot": "wcag22-2026-12-02",
+  "embed_model": "intfloat/multilingual-e5-small",
+  "rerank_model": "ms-marco-MiniLM-L-12-v2",
+  "git_commit": "130bb60",
+  "created_at": "20261208T142833Z",
+  "note": "Generated from config D without query translation on the test split."
+}

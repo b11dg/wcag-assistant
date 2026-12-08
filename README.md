@@ -5,9 +5,9 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 только на официальные материалы W3C и цитирует конкретные критерии успеха со
 ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
-> Статус: этапы **M0–M4** (каркас, ингест, индексация, гибридный поиск,
-> генерация с проверяемыми цитатами). API и веб-интерфейс появятся в следующих
-> этапах; сейчас готовы пакет, корпус, индекс, поиск, CLI-чат, тесты и CI.
+> Статус: этапы **M0–M5** (каркас, ингест, индексация, гибридный поиск,
+> генерация с цитатами, eval-харнесс). API и веб-интерфейс появятся в следующих
+> этапах; сейчас готовы пакет, корпус, индекс, поиск, CLI-чат, метрики и CI-гейт.
 
 ## Языки
 
@@ -56,6 +56,11 @@ uv run python -m wcag_assistant.retrieval.pipeline "What is the minimum target s
 
 # CLI-чат с цитатами (нужны LLM_MODEL и LLM_API_KEY)
 make chat
+
+# evals: A–E retrieval, отчёт в evals/REPORT.md; чанкинг-абляции; CI-гейт
+make eval
+make eval-chunking
+make eval-gate
 ```
 
 На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
@@ -99,8 +104,8 @@ docs/                 архитектура и доступность
 A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
-not contain the answer, it says so. **Status: M0–M4 (scaffold, corpus ingestion,
-indexing, hybrid retrieval, grounded answers).**
+not contain the answer, it says so. **Status: M0–M5 (scaffold, corpus ingestion,
+indexing, hybrid retrieval, grounded answers, eval harness).**
 
 ## Languages
 
@@ -146,6 +151,11 @@ uv run python -m wcag_assistant.retrieval.pipeline "What is the minimum target s
 
 # cited CLI chat (requires LLM_MODEL and LLM_API_KEY)
 make chat
+
+# evals: retrieval configs A–E -> evals/REPORT.md; chunking ablations; CI gate
+make eval
+make eval-chunking
+make eval-gate
 ```
 
 On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`

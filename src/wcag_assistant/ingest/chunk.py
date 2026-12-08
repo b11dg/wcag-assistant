@@ -35,6 +35,7 @@ class ChunkingConfig:
     max_tokens: int = 400
     overlap: int = 0
     parent_expansion: bool = False
+    contextual_prefix: bool = False
 
 
 def approx_tokens(text: str) -> int:
@@ -122,6 +123,9 @@ def build_chunks(
     chunks: list[Chunk] = []
 
     for criterion in criteria:
+        context_prefix = (
+            f"{criterion.principle} / {criterion.guideline}. " if config.contextual_prefix else ""
+        )
         normative_prefix = _prefix(criterion, "Normative text")
         for index, part in enumerate(split_text(criterion.normative_text, config)):
             chunks.append(
@@ -137,7 +141,7 @@ def build_chunks(
                     type="normative",
                     url_tr=criterion.url_tr,
                     url_understanding=criterion.url_understanding,
-                    text=f"{normative_prefix}\n\n{part}".strip(),
+                    text=f"{context_prefix}{normative_prefix}\n\n{part}".strip(),
                 )
             )
 
@@ -158,7 +162,7 @@ def build_chunks(
                         type="understanding",
                         url_tr=criterion.url_tr,
                         url_understanding=criterion.url_understanding,
-                        text=f"{section_prefix}\n\n{part}".strip(),
+                        text=f"{context_prefix}{section_prefix}\n\n{part}".strip(),
                     )
                 )
 
