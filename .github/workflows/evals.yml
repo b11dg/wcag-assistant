@@ -1,0 +1,68 @@
+name: LLM evals
+
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Retrieval config"
+        default: "D"
+        type: choice
+        options: ["A", "B", "C", "D", "E"]
+      split:
+        description: "Golden split"
+        default: "test"
+        type: choice
+        options: ["dev", "test", "all"]
+      limit:
+        description: "Max questions (empty = all)"
+        default: "10"
+
+jobs:
+  answer-evals:
+    runs-on: ubuntu-latest
+    env:
+      FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/fastembed
+      FLASHRANK_CACHE_DIR: ${{ github.workspace }}/.cache/flashrank
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --all-groups --all-extras --locked
+
+      - name: Cache embedding and rerank models
+        uses: actions/cache@v5
+        with:
+          path: .cache
+          key: models-${{ runner.os }}-${{ hashFiles('pyproject.toml', 'uv.lock') }}
+
+      - name: Build corpus from the committed snapshot
+        run: uv run python -m wcag_assistant.ingest --no-fetch
+
+      - name: Build the index
+        run: make index
+
+      - name: Run answer evals with judge
+        run: >
+          uv run python -m evals.run_evals
+          --config "${{ inputs.config }}"
+          --split "${{ inputs.split }}"
+          --limit "${{ inputs.limit }}"
+          --llm --judge
+
+      - name: Upload results
+        uses: actions/upload-artifact@v5
+        with:
+          name: eval-results-${{ inputs.config }}-${{ inputs.split }}
+          path: |
+            evals/results
+            evals/REPORT.md
