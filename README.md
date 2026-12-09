@@ -5,10 +5,10 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 только на официальные материалы W3C и цитирует конкретные критерии успеха со
 ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
-> Статус: этапы **M0–M6** (каркас, ингест, индексация, гибридный поиск,
-> генерация с цитатами, eval-харнесс, SSE API). Веб-интерфейс появится в
-> следующем этапе; сейчас готовы пакет, корпус, индекс, поиск, CLI-чат, API,
-> метрики и CI-гейт.
+> Статус: этапы **M0–M7** (каркас, ингест, индексация, гибридный поиск,
+> генерация с цитатами, eval-харнесс, SSE API, доступный веб-чат). Следующие
+> этапы — наблюдаемость и деплой; сейчас готовы пакет, корпус, индекс, поиск,
+> CLI-чат, API, фронтенд, метрики и CI-гейт.
 
 ## Языки
 
@@ -74,6 +74,20 @@ curl -N -X POST http://localhost:8000/api/chat \
 `GET /api/health`, `GET /api/sc/{sc_id}`. CORS — `CORS_ORIGINS`, лимиты —
 `RATE_LIMIT_PER_MINUTE`, `MAX_BODY_BYTES`, `MAX_OUTPUT_TOKENS`.
 
+Фронтенд (Vite + React + TypeScript):
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://127.0.0.1:5173, /api проксируется на :8000
+npm run lint
+npm test
+npm run test:e2e   # Playwright + axe, нужен Chromium
+```
+
+Доступность: [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md), демо —
+[`docs/demo.gif`](docs/demo.gif).
+
 На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
 `1.19.2` (у `1.23.2` нет wheels для `macosx_12_0_x86_64`); на остальных
 платформах используется `1.23.2`. Если установка всё же невозможна — используйте
@@ -115,8 +129,9 @@ docs/                 архитектура и доступность
 A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
-not contain the answer, it says so. **Status: M0–M6 (scaffold, corpus ingestion,
-indexing, hybrid retrieval, grounded answers, eval harness, SSE API).**
+not contain the answer, it says so. **Status: M0–M7 (scaffold, corpus ingestion,
+indexing, hybrid retrieval, grounded answers, eval harness, SSE API, accessible
+web chat).**
 
 ## Languages
 
@@ -178,6 +193,20 @@ curl -N -X POST http://localhost:8000/api/chat \
 Endpoints: `POST /api/chat` (SSE `retrieval`/`token`/`final`/`error`),
 `GET /api/health`, `GET /api/sc/{sc_id}`. CORS via `CORS_ORIGINS`; limits via
 `RATE_LIMIT_PER_MINUTE`, `MAX_BODY_BYTES`, `MAX_OUTPUT_TOKENS`.
+
+Frontend (Vite + React + TypeScript):
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://127.0.0.1:5173, /api proxied to :8000
+npm run lint
+npm test
+npm run test:e2e   # Playwright + axe, Chromium required
+```
+
+Accessibility: [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md); demo:
+[`docs/demo.gif`](docs/demo.gif).
 
 On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`
 (`1.23.2` has no `macosx_12_0_x86_64` wheel); other platforms use `1.23.2`. If

@@ -1,0 +1,139 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { axe } from 'jest-axe'
+import { describe, expect, it, vi } from 'vitest'
+import App from './App'
+import type { FinalEvent, Source } from './types'
+
+const SOURCE: Source = {
+  number: 1,
+  chunk_id: '1.1.1#normative#0',
+  sc_id: '1.1.1',
+  sc_title: 'Non-text Content',
+  level: 'A',
+  section: 'Normative',
+  url: 'https://www.w3.org/TR/WCAG22/#non-text-content',
+  url_understanding: 'https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html',
+}
+
+const FINAL: FinalEvent = {
+  type: 'final',
+  text: 'Alt text is required [1].',
+  sources: [SOURCE],
+  refused: false,
+  language: 'en',
+  usage: { prompt_tokens: 1, completion_tokens: 2, total_tokens: 3 },
+  latency_ms: 10,
+}
+
+function sseBody(final: FinalEvent = FINAL): string {
+  return [
+    `event: retrieval\ndata: ${JSON.stringify({ type: 'retrieval', sources: final.sources })}\n\n`,
+    'event: token\ndata: {"type":"token","text":"Alt text "}\n\n',
+    'event: token\ndata: {"type":"token","text":"is required "}\n\n',
+    `event: final\ndata: ${JSON.stringify(final)}\n\n`,
+  ].join('')
+}
+
+function sseResponse(body: string): Response {
+  const encoder = new TextEncoder()
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(encoder.encode(body))
+      controller.close()
+    },
+  })
+  return new Response(stream, {
+    status: 200,
+    headers: { 'content-type': 'text/event-stream' },
+  })
+}
+
+function renderApp() {
+  window.localStorage.setItem('wcag-assistant-locale', 'en')
+  return render(<App />)
+}
+
+describe('App', () => {
+  it('streams an answer, renders citation links and announces completion once', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse(sseBody())))
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.type(screen.getByLabelText('Your question'), 'Do decorative images need alt text?')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+
+    const log = screen.getByRole('log')
+    await waitFor(() => expect(within(log).getByText(/Alt text is required/)).toBeInTheDocument())
+
+    const citationLinks = await screen.findAllByRole('link', { name: /Source 1: 1\.1\.1/ })
+    expect(citationLinks.some((link) => link.textContent === '[1]')).toBe(true)
+    expect(screen.getByText('Sources')).toBeInTheDocument()
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent('Answer ready, 1 sources.'),
+    )
+  })
+
+  it('stops generation with the stop button and announces it', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        (_input: RequestInfo | URL, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener('abort', () =>
+              reject(new DOMException('Aborted', 'AbortError')),
+            )
+          }),
+      ),
+    )
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.type(screen.getByLabelText('Your question'), 'Question')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await user.click(await screen.findByRole('button', { name: 'Stop generating' }))
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Generation stopped.'))
+    expect(within(screen.getByRole('log')).getByText('Generation stopped.')).toBeInTheDocument()
+  })
+
+  it('announces refusals and keeps the refusal text', async () => {
+    const refusal: FinalEvent = {
+      ...FINAL,
+      text: 'The assistant could not find the answer in the available sources.',
+      sources: [],
+      refused: true,
+    }
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse(sseBody(refusal))))
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.type(screen.getByLabelText('Your question'), 'Capital of France?')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'The assistant could not find the answer in the available sources.',
+      ),
+    )
+  })
+
+  it('has no axe violations in the initial state', async () => {
+    const { container } = renderApp()
+
+    expect((await axe(container)).violations).toEqual([])
+  })
+
+  it('has no axe violations after an answer', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse(sseBody())))
+    const user = userEvent.setup()
+    const { container } = renderApp()
+
+    await user.type(screen.getByLabelText('Your question'), 'Question')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    await screen.findByText('Sources')
+
+    expect((await axe(container)).violations).toEqual([])
+  })
+})
