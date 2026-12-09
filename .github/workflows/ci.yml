@@ -78,3 +78,37 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  docker:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: wcag-assistant:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test health endpoint
+        run: |
+          docker run -d --name wcag-ci -p 8000:8000 wcag-assistant:ci
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8000/api/health > /tmp/health.json; then
+              cat /tmp/health.json
+              grep -q '"index_loaded":true' /tmp/health.json
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "health endpoint did not become ready"
+          docker logs wcag-ci
+          exit 1

@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wcag-assistant:local
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

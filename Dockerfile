@@ -1,0 +1,71 @@
+# syntax=docker/dockerfile:1
+
+# --- Stage 1: build the React frontend -------------------------------------
+FROM node:22-bookworm-slim AS frontend
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# --- Stage 2: install Python deps, build the index, warm model caches ------
+FROM python:3.12-slim AS python-builder
+COPY --from=ghcr.io/astral-sh/uv:0.12.19 /uv /uvx /bin/
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    FASTEMBED_CACHE_PATH=/app/models/fastembed \
+    FLASHRANK_CACHE_DIR=/app/models/flashrank
+
+WORKDIR /app
+COPY pyproject.toml uv.lock README.md LICENSE ./
+COPY src ./src
+RUN uv sync --locked --no-dev --all-extras
+
+# Build the corpus from the committed W3C snapshot (no network fetch), then the
+# LanceDB + BM25 index. This also downloads the embedding model into
+# FASTEMBED_CACHE_PATH, which the runtime stage copies as-is.
+COPY data/raw ./data/raw
+RUN /app/.venv/bin/python -m wcag_assistant.ingest --no-fetch \
+    && /app/.venv/bin/python -m wcag_assistant.index.build
+
+# Pre-download the Flashrank cross-encoder so the container never fetches it at
+# cold start. The model name comes from the same Settings/defaults as runtime.
+# Keep this a single line: the legacy builder does not support heredocs.
+RUN /app/.venv/bin/python -c "from flashrank import Ranker; from wcag_assistant.config import Settings; Ranker(model_name=Settings().rerank_model, cache_dir='/app/models/flashrank')" \
+    && test -n "$(ls -A /app/models/flashrank)"
+
+# --- Stage 3: minimal runtime ----------------------------------------------
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/app/.venv/bin:${PATH}" \
+    FASTEMBED_CACHE_PATH=/app/models/fastembed \
+    FLASHRANK_CACHE_DIR=/app/models/flashrank
+
+RUN groupadd --system app && useradd --system --gid app --home /app app
+
+WORKDIR /app
+# Code and the virtualenv stay root-owned and read-only for the app user; only
+# the index/corpus and pre-warmed model caches are owned by ``app`` in case a
+# library wants to touch its cache. Root-owned sources also means a compromised
+# process cannot rewrite the application.
+COPY --from=python-builder /app/.venv /app/.venv
+COPY --from=python-builder /app/src /app/src
+COPY --from=python-builder --chown=app:app /app/data /app/data
+COPY --from=python-builder --chown=app:app /app/models /app/models
+COPY --from=frontend /app/frontend/dist /app/frontend/dist
+COPY pyproject.toml README.md LICENSE ./
+
+USER app
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD python -c "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"
+
+CMD ["uvicorn", "wcag_assistant.api.main:app", \
+     "--host", "0.0.0.0", "--port", "8000", \
+     "--proxy-headers", "--forwarded-allow-ips=*"]

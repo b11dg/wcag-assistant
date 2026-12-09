@@ -62,6 +62,9 @@ class Settings(BaseSettings):
     # API.
     cors_origins: str = "http://localhost:5173"
     log_question_text: bool = False
+    # Built frontend directory. Mounted only when ``index.html`` exists, so local
+    # development keeps using the Vite dev server and tests stay unaffected.
+    frontend_dir: str = "frontend/dist"
 
     # Observability (optional).
     langfuse_public_key: str = ""

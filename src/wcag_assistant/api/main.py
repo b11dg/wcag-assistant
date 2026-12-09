@@ -15,6 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from wcag_assistant.api.limits import InMemoryRateLimiter
@@ -315,7 +316,22 @@ def create_app(
             request_id=getattr(request.state, "request_id", None),
         )
 
+    _mount_frontend(app, settings.frontend_dir)
+
     return app
+
+
+def _mount_frontend(app: FastAPI, directory: str) -> None:
+    """Serve the built SPA when present, keeping API routes and JSON 404s intact.
+
+    The mount is registered after every API route, so ``/api/*`` and the docs
+    still win. ``StaticFiles`` raises a 404 that the registered handler converts
+    to the structured ``not_found`` body, which keeps unknown routes consistent.
+    """
+    dist = Path(directory)
+    if not (dist / "index.html").is_file():
+        return
+    app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
 
 
 app = create_app()

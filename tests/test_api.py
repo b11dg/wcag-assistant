@@ -93,6 +93,25 @@ def _client(app) -> httpx.AsyncClient:
     )
 
 
+async def test_serves_built_frontend_and_keeps_json_404(tmp_path) -> None:
+    (tmp_path / "index.html").write_text("<!doctype html><title>WCAG</title>", encoding="utf-8")
+    app = create_app(
+        settings=_settings(frontend_dir=str(tmp_path)),
+        pipeline=FakePipeline([_retrieved()]),
+        llm=FakeLLM(),
+    )
+
+    async with _client(app) as client:
+        root = await client.get("/")
+        missing = await client.get("/nope")
+
+    assert root.status_code == 200
+    assert "text/html" in root.headers["content-type"]
+    assert "WCAG" in root.text
+    assert missing.status_code == 404
+    assert missing.json()["code"] == "not_found"
+
+
 def _parse_sse(text: str) -> list[tuple[str, dict]]:
     events: list[tuple[str, dict]] = []
     for block in text.split("\n\n"):

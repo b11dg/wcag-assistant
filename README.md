@@ -7,8 +7,9 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 
 > Статус: этапы **M0–M8** (каркас, ингест, индексация, гибридный поиск,
 > генерация с цитатами, eval-харнесс, SSE API, доступный веб-чат,
-> наблюдаемость и стоимость). Следующий этап — Docker и деплой; сейчас готовы
-> пакет, корпус, индекс, поиск, CLI-чат, API, фронтенд, метрики, трейсинг и CI.
+> наблюдаемость и стоимость) и **M9** в части упаковки: многостадийный Docker
+> образ, `docker compose` и CI-сборка. Осталось развернуть демо на выбранном
+> хосте и обновить README-полировку (M10).
 
 ## Языки
 
@@ -102,6 +103,21 @@ make cost < /tmp/wcag.log
 Схема спанов: [`docs/langfuse-trace.svg`](docs/langfuse-trace.svg). Реальный
 скриншот трейса пока не приложен: для него нужны ключи Langfuse.
 
+Docker (M9):
+
+```bash
+cp .env.example .env    # укажите LLM_API_KEY и LLM_MODEL
+docker compose up --build
+# API + собранный интерфейс: http://localhost:8000
+docker compose down
+```
+
+Образ многостадийный: Node собирает SPA, Python-стадия ставит зафиксированные
+зависимости (`uv.lock`), собирает индекс из закоммиченного снимка W3C и
+предзагружает модели эмбеддингов и реранкера. Контейнер работает от non-root и
+имеет `HEALTHCHECK` на `/api/health`; секреты берутся из `.env` во время запуска
+и не попадают в образ.
+
 На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
 `1.19.2` (у `1.23.2` нет wheels для `macosx_12_0_x86_64`); на остальных
 платформах используется `1.23.2`. Если установка всё же невозможна — используйте
@@ -145,7 +161,9 @@ WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
 not contain the answer, it says so. **Status: M0–M8 (scaffold, corpus ingestion,
 indexing, hybrid retrieval, grounded answers, eval harness, SSE API, accessible
-web chat, observability and cost).**
+web chat, observability and cost) plus the M9 packaging (multi-stage Docker
+image, `docker compose`, CI image build). Deploying the demo and the M10 README
+polish are still pending.**
 
 ## Languages
 
@@ -235,6 +253,21 @@ make cost < /tmp/wcag.log
 
 Span schematic: [`docs/langfuse-trace.svg`](docs/langfuse-trace.svg). A real
 trace screenshot is still missing because it needs Langfuse keys.
+
+Docker (M9):
+
+```bash
+cp .env.example .env    # set LLM_API_KEY and LLM_MODEL
+docker compose up --build
+# API + built UI: http://localhost:8000
+docker compose down
+```
+
+The image is multi-stage: Node builds the SPA, a Python stage installs locked
+dependencies (`uv.lock`), builds the index from the committed W3C snapshot, and
+pre-downloads the embedding and rerank models. The runtime is non-root, exposes a
+`HEALTHCHECK` on `/api/health`, and reads secrets from `.env` at run time (they
+are never baked into the image).
 
 On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`
 (`1.23.2` has no `macosx_12_0_x86_64` wheel); other platforms use `1.23.2`. If
