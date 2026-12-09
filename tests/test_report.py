@@ -47,8 +47,8 @@ def test_writes_tables_and_findings(tmp_path: Path) -> None:
     report = write_report(results_dir, tmp_path / "REPORT.md").read_text(encoding="utf-8")
 
     assert "# Evaluation report" in report
-    assert "| D | no | test |" in report
-    assert "| C | no | test |" in report
+    assert "| D | no / нет | test |" in report
+    assert "| C | no / нет | test |" in report
     assert "| ru |" in report
     assert "Best configuration" in report
 
@@ -56,4 +56,4 @@ def test_writes_tables_and_findings(tmp_path: Path) -> None:
 def test_handles_empty_results(tmp_path: Path) -> None:
     report = write_report(tmp_path, tmp_path / "REPORT.md").read_text(encoding="utf-8")
 
-    assert "_No retrieval results yet._" in report
+    assert "_No retrieval results yet." in report

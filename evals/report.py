@@ -1,4 +1,9 @@
-"""Regenerate ``evals/REPORT.md`` from the JSON files in ``evals/results``."""
+# ruff: noqa: RUF001
+"""Regenerate ``evals/REPORT.md`` from the JSON files in ``evals/results``.
+
+The report is bilingual: headings and analysis are given in English and Russian
+so both audiences can review the same numbers.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +13,11 @@ from pathlib import Path
 from typing import Any
 
 REPORT_PATH = Path("evals/REPORT.md")
+
+NO_RETRIEVAL = "_No retrieval results yet. / Пока нет результатов поиска._"
+NO_ANSWERS = "_No answer-eval results yet. / Пока нет результатов оценки ответов._"
+NO_FINDINGS = "_No findings yet. / Пока нет выводов._"
+NOT_RUN = "_Not run yet. / Ещё не запускалось._"
 
 
 def _fmt(value: float | None, digits: int = 3) -> str:
@@ -51,7 +61,8 @@ def _retrieval_table(results: list[dict[str, Any]]) -> str:
         )
     )
     lines = [
-        "| Config | Translate | Split | n | hit@5 | recall@5 | MRR | refusal rate |",
+        "| Config / Конфиг | Translate / Перевод | Split / Сплит | n | hit@5 | "
+        "recall@5 | MRR | refusal rate / доля отказов |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for result in rows:
@@ -60,7 +71,7 @@ def _retrieval_table(results: list[dict[str, Any]]) -> str:
             "| {config} | {translate} | {split} | {n} | {hit} | {recall} | {mrr} | "
             "{refusal} |".format(
                 config=result["meta"].get("config"),
-                translate="yes" if result["meta"].get("translation") else "no",
+                translate="yes / да" if result["meta"].get("translation") else "no / нет",
                 split=result["meta"].get("split"),
                 n=summary.get("n", 0),
                 hit=_fmt(summary.get("hit@5")),
@@ -69,7 +80,7 @@ def _retrieval_table(results: list[dict[str, Any]]) -> str:
                 refusal=_fmt(summary.get("refusal_rate_at_threshold")),
             )
         )
-    return "\n".join(lines) if len(lines) > 2 else "_No retrieval results yet._"
+    return "\n".join(lines) if len(lines) > 2 else NO_RETRIEVAL
 
 
 def _language_table(results: list[dict[str, Any]]) -> str:
@@ -86,13 +97,14 @@ def _language_table(results: list[dict[str, Any]]) -> str:
     preferred = [result for result in candidates if result["meta"].get("split") == "test"]
     candidates = preferred or candidates or base
     if not candidates:
-        return "_No retrieval results yet._"
+        return NO_RETRIEVAL
 
     result = max(candidates, key=lambda item: str(item["meta"].get("timestamp")))
     lines = [
-        f"Config {result['meta'].get('config')}, split `{result['meta'].get('split')}`:",
+        f"Config / Конфиг {result['meta'].get('config')}, "
+        f"split / сплит `{result['meta'].get('split')}`:",
         "",
-        "| Language | n | hit@5 | recall@5 | MRR |",
+        "| Language / Язык | n | hit@5 | recall@5 | MRR |",
         "| --- | ---: | ---: | ---: | ---: |",
     ]
     for language, metrics in sorted(result.get("by_language", {}).items()):
@@ -106,10 +118,13 @@ def _language_table(results: list[dict[str, Any]]) -> str:
 def _answer_table(results: list[dict[str, Any]]) -> str:
     rows = [result for result in results if "citation_valid_rate" in result.get("summary", {})]
     if not rows:
-        return "_No answer-eval results yet._"
+        return NO_ANSWERS
     lines = [
-        "| Config | n | citation valid | refusal acc | false refusal | lang acc | "
-        "citation P | citation R | p50 ms | p95 ms | judge faithful |",
+        "| Config / Конфиг | n | citation valid / цитаты валидны | "
+        "refusal acc / точность отказа | false refusal / ложный отказ | "
+        "lang acc / язык верен | citation P / точность цитат | "
+        "citation R / полнота цитат | p50 ms | p95 ms | "
+        "judge faithful / судья верен |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for result in rows:
@@ -128,10 +143,11 @@ def _answer_table(results: list[dict[str, Any]]) -> str:
 def _chunking_table(results: list[dict[str, Any]]) -> str:
     rows = [result for result in results if "chunking" in result.get("meta", {})]
     if not rows:
-        return "_Not run yet._"
+        return NOT_RUN
     rows.sort(key=lambda result: str(result["meta"]["chunking"].get("variant")))
     lines = [
-        "| Variant | Chunks | Split | hit@5 | recall@5 | MRR | mean latency ms |",
+        "| Variant / Вариант | Chunks / Чанки | Split / Сплит | hit@5 | recall@5 | MRR | "
+        "mean latency ms / ср. задержка, мс |",
         "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
     ]
     for result in rows:
@@ -149,25 +165,33 @@ def _chunking_table(results: list[dict[str, Any]]) -> str:
 def _findings(results: list[dict[str, Any]]) -> str:
     retrieval = [result for result in results if "hit@5" in result.get("summary", {})]
     if not retrieval:
-        return "_No findings yet._"
+        return NO_FINDINGS
 
     base = [result for result in retrieval if not result["meta"].get("translation")]
     full = [result for result in base if result["meta"].get("split") == "all"]
     pool = full or base or retrieval
     best = max(pool, key=lambda result: result["summary"].get("hit@5", 0.0))
     by_config = {result["meta"].get("config"): result for result in pool}
+    split = best["meta"].get("split")
     lines = [
-        f"- Best configuration on `{best['meta'].get('split')}`: **{best['meta'].get('config')}** "
+        f"- Best configuration on `{split}`: **{best['meta'].get('config')}** "
         f"(hit@5 = {_fmt(best['summary'].get('hit@5'))}, "
-        f"MRR = {_fmt(best['summary'].get('mrr'))})."
+        f"MRR = {_fmt(best['summary'].get('mrr'))}).",
+        f"- Лучшая конфигурация на `{split}`: **{best['meta'].get('config')}** "
+        f"(hit@5 = {_fmt(best['summary'].get('hit@5'))}, "
+        f"MRR = {_fmt(best['summary'].get('mrr'))}).",
     ]
     for name in ("C", "D"):
         if name in by_config:
             result = by_config[name]
+            hit = _fmt(result["summary"].get("hit@5"))
+            recall = _fmt(result["summary"].get("recall@5"))
+            result_split = result["meta"].get("split")
             lines.append(
-                f"- Config {name} on `{result['meta'].get('split')}`: hit@5 = "
-                f"{_fmt(result['summary'].get('hit@5'))}, recall@5 = "
-                f"{_fmt(result['summary'].get('recall@5'))}."
+                f"- Config {name} on `{result_split}`: hit@5 = {hit}, recall@5 = {recall}."
+            )
+            lines.append(
+                f"- Конфиг {name} на `{result_split}`: hit@5 = {hit}, recall@5 = {recall}."
             )
     test_d = next(
         (
@@ -178,15 +202,20 @@ def _findings(results: list[dict[str, Any]]) -> str:
         None,
     )
     if test_d:
-        lines.append(
-            f"- Config D test-split confirmation: hit@5 = {_fmt(test_d['summary'].get('hit@5'))}."
-        )
+        hit = _fmt(test_d["summary"].get("hit@5"))
+        lines.append(f"- Config D test-split confirmation: hit@5 = {hit}.")
+        lines.append(f"- Подтверждение на test для конфига D: hit@5 = {hit}.")
 
     lang_result = test_d or by_config.get("D")
     if lang_result and lang_result.get("by_language"):
         worst = min(lang_result["by_language"].items(), key=lambda item: item[1].get("hit@5", 0.0))
+        lang_split = lang_result["meta"].get("split")
         lines.append(
-            f"- Config D lowest language hit@5 on `{lang_result['meta'].get('split')}`: "
+            f"- Config D lowest language hit@5 on `{lang_split}`: "
+            f"`{worst[0]}` = {_fmt(worst[1].get('hit@5'))}."
+        )
+        lines.append(
+            f"- Самый низкий hit@5 по языкам у конфига D на `{lang_split}`: "
             f"`{worst[0]}` = {_fmt(worst[1].get('hit@5'))}."
         )
     chunkings = [result for result in retrieval if "chunking" in result.get("meta", {})]
@@ -199,16 +228,24 @@ def _findings(results: list[dict[str, Any]]) -> str:
         gain = best_chunk["summary"].get("hit@5", 0.0) - (
             baseline["summary"].get("hit@5", 0.0) if baseline else 0.0
         )
+        variant = best_chunk["meta"]["chunking"].get("variant")
+        hit = _fmt(best_chunk["summary"].get("hit@5"))
         lines.append(
-            f"- Best chunking variant: **{best_chunk['meta']['chunking'].get('variant')}** "
-            f"(hit@5 = {_fmt(best_chunk['summary'].get('hit@5'))}, "
-            f"gain vs C0 = {gain:+.3f})."
+            f"- Best chunking variant: **{variant}** (hit@5 = {hit}, gain vs C0 = {gain:+.3f})."
+        )
+        lines.append(
+            f"- Лучший вариант чанкинга: **{variant}** (hit@5 = {hit}, прирост к C0 = {gain:+.3f})."
         )
         if gain < 0.02:
             lines.append("- Chunking gain is below 0.02, so C0 remains the default.")
+            lines.append("- Прирост от чанкинга ниже 0.02, поэтому C0 остаётся по умолчанию.")
     lines.append(
         "- Golden labels are a draft: every `expected_sc` still needs owner review before "
         "the numbers are treated as ground truth."
+    )
+    lines.append(
+        "- Golden-метки — черновик: каждый `expected_sc` нужно проверить вручную, "
+        "прежде чем считать цифры эталонными."
     )
     return "\n".join(lines)
 
@@ -217,7 +254,7 @@ def _analysis() -> str:
     path = Path("evals/ANALYSIS.md")
     if path.exists():
         return path.read_text(encoding="utf-8").strip()
-    return "_No analysis file yet._"
+    return "_No analysis file yet. / Пока нет файла анализа._"
 
 
 def write_report(
@@ -230,42 +267,44 @@ def write_report(
 
     content = "\n".join(
         [
-            "# Evaluation report",
+            "# Evaluation report / Отчёт об оценке",
             "",
-            "Generated from `evals/results/*.json` by `evals/report.py`.",
+            "Generated from `evals/results/*.json` by `evals/report.py`. "
+            "/ Сгенерировано из `evals/results/*.json` скриптом `evals/report.py`.",
             "",
-            "## Run metadata",
+            "## Run metadata / Метаданные запуска",
             "",
-            f"- Corpus snapshot: `{meta.get('corpus_snapshot', 'unknown')}`",
-            f"- Embedding model: `{meta.get('embed_model', 'unknown')}`",
-            f"- Rerank model: `{meta.get('rerank_model', 'unknown')}`",
-            f"- Prompt version: `{meta.get('prompt_version', 'unknown')}`",
-            f"- Git commit: `{meta.get('git_commit', 'unknown')}`",
+            f"- Corpus snapshot / Снимок корпуса: `{meta.get('corpus_snapshot', 'unknown')}`",
+            f"- Embedding model / Модель эмбеддингов: `{meta.get('embed_model', 'unknown')}`",
+            f"- Rerank model / Модель реранкинга: `{meta.get('rerank_model', 'unknown')}`",
+            f"- Prompt version / Версия промпта: `{meta.get('prompt_version', 'unknown')}`",
+            f"- Git commit / Git-коммит: `{meta.get('git_commit', 'unknown')}`",
             "",
-            "## Retrieval configurations",
+            "## Retrieval configurations / Конфигурации поиска",
             "",
-            "A = vector only, B = BM25 only, C = hybrid RRF, D = hybrid + rerank, "
-            "E = D + query rewrite.",
+            "A = vector only / только векторы; B = BM25 only / только BM25; "
+            "C = hybrid RRF / гибрид RRF; D = hybrid + rerank / гибрид + реранк; "
+            "E = D + query rewrite / D + переписывание запроса.",
             "",
             _retrieval_table(retrieval),
             "",
-            "## By language",
+            "## By language / По языкам",
             "",
             _language_table(retrieval),
             "",
-            "## Answer metrics",
+            "## Answer metrics / Метрики ответов",
             "",
             _answer_table(results),
             "",
-            "## Findings",
+            "## Findings / Выводы",
             "",
             _findings(retrieval),
             "",
-            "## Analysis",
+            "## Analysis / Анализ",
             "",
             _analysis(),
             "",
-            "## Chunking ablations",
+            "## Chunking ablations / Абляции чанкинга",
             "",
             _chunking_table(results),
             "",
