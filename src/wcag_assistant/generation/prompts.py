@@ -134,9 +134,12 @@ def build_citation_retry_messages(
         {
             "role": "user",
             "content": (
-                "Your answer did not cite any provided source. Rewrite it using [n] "
-                "markers that refer only to the sources above, or reply with the exact "
-                "refusal sentence for the question language and nothing else."
+                "Your previous answer did not contain a valid citation. Rewrite the "
+                "answer and add a [n] marker after every factual sentence, using only "
+                'the source numbers above. Example: "Targets must be at least 24 by '
+                '24 CSS pixels [1]." Do not omit citations. If no source supports the '
+                "answer, reply with the exact refusal sentence for the question language "
+                "and nothing else."
             ),
         },
     ]

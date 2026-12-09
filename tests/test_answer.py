@@ -270,3 +270,24 @@ async def test_prompt_leak_is_refused_even_with_citations() -> None:
 
     assert final.refused is True
     assert final.text == REFUSAL_MESSAGES[Locale.EN]
+
+
+async def test_unconfigured_llm_returns_clear_error_event() -> None:
+    retriever = FakeRetriever([_retrieved()])
+    llm = FakeLLM()
+    settings = _settings(llm_model="", llm_api_key="")
+
+    events = [
+        event
+        async for event in stream_answer(
+            "What is alt text?",
+            retriever=retriever,
+            llm=llm,
+            settings=settings,
+        )
+    ]
+    error = next(event for event in events if isinstance(event, ErrorEvent))
+
+    assert error.code == "llm_not_configured"
+    assert "LLM_MODEL" in error.message
+    assert llm.stream_calls == 0

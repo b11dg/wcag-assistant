@@ -87,6 +87,11 @@ API_MESSAGES: dict[str, dict[Locale, str]] = {
         Locale.UA: "Внутрішня помилка.",
         Locale.EN: "Internal error.",
     },
+    "llm_not_configured": {
+        Locale.RU: "LLM не настроена: укажите LLM_MODEL и LLM_API_KEY.",
+        Locale.UA: "LLM не налаштована: вкажіть LLM_MODEL і LLM_API_KEY.",
+        Locale.EN: "The LLM is not configured: set LLM_MODEL and LLM_API_KEY.",
+    },
 }
 
 

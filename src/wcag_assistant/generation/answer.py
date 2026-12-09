@@ -27,6 +27,7 @@ from wcag_assistant.generation.prompts import (
 )
 from wcag_assistant.i18n.detection import detect_language
 from wcag_assistant.i18n.strings import (
+    api_message,
     empty_question,
     generic_error,
     question_too_long,
@@ -93,6 +94,13 @@ async def stream_answer(
     language = detect_language(cleaned)
     if looks_like_injection(cleaned):
         log_suspicious_question(cleaned, language.value)
+
+    if not settings.llm_model or not settings.llm_api_key.get_secret_value():
+        yield ErrorEvent(
+            code="llm_not_configured",
+            message=api_message("llm_not_configured", language),
+        )
+        return
 
     try:
         retrieved = retriever.retrieve(cleaned, retrieval_config)
