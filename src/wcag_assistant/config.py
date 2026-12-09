@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = Field(default=20, gt=0)
     llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
 
+    # API.
+    cors_origins: str = "http://localhost:5173"
+    log_question_text: bool = False
+
     # Observability (optional).
     langfuse_public_key: str = ""
     langfuse_secret_key: SecretStr = SecretStr("")
@@ -87,6 +91,11 @@ class Settings(BaseSettings):
     def locales(self) -> tuple[Locale, ...]:
         """Supported locales, in configured order."""
         return tuple(Locale(part) for part in self.supported_locales.split(","))
+
+    @property
+    def cors_origin_list(self) -> tuple[str, ...]:
+        """Allowed CORS origins parsed from the comma-separated setting."""
+        return tuple(part.strip() for part in self.cors_origins.split(",") if part.strip())
 
 
 @lru_cache

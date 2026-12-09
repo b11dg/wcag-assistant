@@ -111,6 +111,10 @@ class RetrievalPipeline:
             self._chunks_by_sc[chunk.sc_id].append(chunk)
             self._chunks_by_parent[chunk.parent_id].append(chunk)
 
+    def chunks_for_sc(self, sc_id: str) -> list[Chunk]:
+        """Return all indexed chunks for a success criterion (API deeplinks)."""
+        return list(self._chunks_by_sc.get(sc_id, []))
+
     def retrieve(
         self,
         question: str,

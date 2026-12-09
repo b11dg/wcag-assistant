@@ -5,9 +5,10 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 только на официальные материалы W3C и цитирует конкретные критерии успеха со
 ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
-> Статус: этапы **M0–M5** (каркас, ингест, индексация, гибридный поиск,
-> генерация с цитатами, eval-харнесс). API и веб-интерфейс появятся в следующих
-> этапах; сейчас готовы пакет, корпус, индекс, поиск, CLI-чат, метрики и CI-гейт.
+> Статус: этапы **M0–M6** (каркас, ингест, индексация, гибридный поиск,
+> генерация с цитатами, eval-харнесс, SSE API). Веб-интерфейс появится в
+> следующем этапе; сейчас готовы пакет, корпус, индекс, поиск, CLI-чат, API,
+> метрики и CI-гейт.
 
 ## Языки
 
@@ -61,7 +62,17 @@ make chat
 make eval
 make eval-chunking
 make eval-gate
+
+# API с SSE (нужны LLM_MODEL и LLM_API_KEY)
+make serve
+curl -N -X POST http://localhost:8000/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"What is the minimum target size?"}'
 ```
+
+Эндпоинты: `POST /api/chat` (SSE `retrieval`/`token`/`final`/`error`),
+`GET /api/health`, `GET /api/sc/{sc_id}`. CORS — `CORS_ORIGINS`, лимиты —
+`RATE_LIMIT_PER_MINUTE`, `MAX_BODY_BYTES`, `MAX_OUTPUT_TOKENS`.
 
 На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
 `1.19.2` (у `1.23.2` нет wheels для `macosx_12_0_x86_64`); на остальных
@@ -104,8 +115,8 @@ docs/                 архитектура и доступность
 A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
-not contain the answer, it says so. **Status: M0–M5 (scaffold, corpus ingestion,
-indexing, hybrid retrieval, grounded answers, eval harness).**
+not contain the answer, it says so. **Status: M0–M6 (scaffold, corpus ingestion,
+indexing, hybrid retrieval, grounded answers, eval harness, SSE API).**
 
 ## Languages
 
@@ -156,7 +167,17 @@ make chat
 make eval
 make eval-chunking
 make eval-gate
+
+# SSE API (requires LLM_MODEL and LLM_API_KEY)
+make serve
+curl -N -X POST http://localhost:8000/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"What is the minimum target size?"}'
 ```
+
+Endpoints: `POST /api/chat` (SSE `retrieval`/`token`/`final`/`error`),
+`GET /api/health`, `GET /api/sc/{sc_id}`. CORS via `CORS_ORIGINS`; limits via
+`RATE_LIMIT_PER_MINUTE`, `MAX_BODY_BYTES`, `MAX_OUTPUT_TOKENS`.
 
 On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`
 (`1.23.2` has no `macosx_12_0_x86_64` wheel); other platforms use `1.23.2`. If

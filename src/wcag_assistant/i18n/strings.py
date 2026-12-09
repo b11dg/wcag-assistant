@@ -49,3 +49,46 @@ def question_too_long(locale: Locale) -> str:
 
 def generic_error(locale: Locale) -> str:
     return GENERIC_ERROR_MESSAGES[locale]
+
+
+API_MESSAGES: dict[str, dict[Locale, str]] = {
+    "body_too_large": {
+        Locale.RU: "Слишком большой запрос.",
+        Locale.UA: "Занадто великий запит.",
+        Locale.EN: "Request body is too large.",
+    },
+    "rate_limited": {
+        Locale.RU: "Слишком много запросов. Попробуйте позже.",
+        Locale.UA: "Забагато запитів. Спробуйте пізніше.",
+        Locale.EN: "Too many requests. Try again later.",
+    },
+    "index_unavailable": {
+        Locale.RU: "Индекс недоступен.",
+        Locale.UA: "Індекс недоступний.",
+        Locale.EN: "The index is unavailable.",
+    },
+    "criterion_not_found": {
+        Locale.RU: "Критерий не найден.",
+        Locale.UA: "Критерій не знайдено.",
+        Locale.EN: "Criterion not found.",
+    },
+    "not_found": {
+        Locale.RU: "Ресурс не найден.",
+        Locale.UA: "Ресурс не знайдено.",
+        Locale.EN: "Resource not found.",
+    },
+    "validation_error": {
+        Locale.RU: "Некорректный запрос.",
+        Locale.UA: "Некоректний запит.",
+        Locale.EN: "Invalid request.",
+    },
+    "internal_error": {
+        Locale.RU: "Внутренняя ошибка.",
+        Locale.UA: "Внутрішня помилка.",
+        Locale.EN: "Internal error.",
+    },
+}
+
+
+def api_message(code: str, locale: Locale) -> str:
+    return API_MESSAGES[code][locale]
