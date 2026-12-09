@@ -5,10 +5,10 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 только на официальные материалы W3C и цитирует конкретные критерии успеха со
 ссылками. Если в источниках ответа нет — честно сообщает об этом.
 
-> Статус: этапы **M0–M7** (каркас, ингест, индексация, гибридный поиск,
-> генерация с цитатами, eval-харнесс, SSE API, доступный веб-чат). Следующие
-> этапы — наблюдаемость и деплой; сейчас готовы пакет, корпус, индекс, поиск,
-> CLI-чат, API, фронтенд, метрики и CI-гейт.
+> Статус: этапы **M0–M8** (каркас, ингест, индексация, гибридный поиск,
+> генерация с цитатами, eval-харнесс, SSE API, доступный веб-чат,
+> наблюдаемость и стоимость). Следующий этап — Docker и деплой; сейчас готовы
+> пакет, корпус, индекс, поиск, CLI-чат, API, фронтенд, метрики, трейсинг и CI.
 
 ## Языки
 
@@ -88,6 +88,20 @@ npm run test:e2e   # Playwright + axe, нужен Chromium
 Доступность: [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md), демо —
 [`docs/demo.gif`](docs/demo.gif).
 
+Наблюдаемость и стоимость (M8):
+
+```bash
+# опционально: Langfuse-трейсинг, если заданы LANGFUSE_PUBLIC_KEY/SECRET_KEY
+# спаны: retrieve -> rerank и generate (модель, язык, версия промпта, токены, latency)
+
+# агрегат по JSON-логам: p50/p95 latency, доля отказов, токены, стоимость на 1000 вопросов
+make serve 2>&1 | tee /tmp/wcag.log
+make cost < /tmp/wcag.log
+```
+
+Схема спанов: [`docs/langfuse-trace.svg`](docs/langfuse-trace.svg). Реальный
+скриншот трейса пока не приложен: для него нужны ключи Langfuse.
+
 На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
 `1.19.2` (у `1.23.2` нет wheels для `macosx_12_0_x86_64`); на остальных
 платформах используется `1.23.2`. Если установка всё же невозможна — используйте
@@ -129,9 +143,9 @@ docs/                 архитектура и доступность
 A multilingual (RU/UA/EN) accessibility assistant for developers. It answers
 WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
-not contain the answer, it says so. **Status: M0–M7 (scaffold, corpus ingestion,
+not contain the answer, it says so. **Status: M0–M8 (scaffold, corpus ingestion,
 indexing, hybrid retrieval, grounded answers, eval harness, SSE API, accessible
-web chat).**
+web chat, observability and cost).**
 
 ## Languages
 
@@ -207,6 +221,20 @@ npm run test:e2e   # Playwright + axe, Chromium required
 
 Accessibility: [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md); demo:
 [`docs/demo.gif`](docs/demo.gif).
+
+Observability and cost (M8):
+
+```bash
+# optional Langfuse tracing when LANGFUSE_PUBLIC_KEY/SECRET_KEY are set
+# spans: retrieve -> rerank and generate (model, language, prompt version, usage, latency)
+
+# JSON-log aggregate: p50/p95 latency, refusal rate, tokens, cost per 1000 answers
+make serve 2>&1 | tee /tmp/wcag.log
+make cost < /tmp/wcag.log
+```
+
+Span schematic: [`docs/langfuse-trace.svg`](docs/langfuse-trace.svg). A real
+trace screenshot is still missing because it needs Langfuse keys.
 
 On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`
 (`1.23.2` has no `macosx_12_0_x86_64` wheel); other platforms use `1.23.2`. If

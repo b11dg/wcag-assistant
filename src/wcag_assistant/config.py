@@ -66,6 +66,9 @@ class Settings(BaseSettings):
     # Observability (optional).
     langfuse_public_key: str = ""
     langfuse_secret_key: SecretStr = SecretStr("")
+    langfuse_host: str = "https://cloud.langfuse.com"
+    price_input_per_1m: float = Field(default=0.0, ge=0.0)
+    price_output_per_1m: float = Field(default=0.0, ge=0.0)
 
     @field_validator("supported_locales")
     @classmethod

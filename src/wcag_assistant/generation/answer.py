@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import AsyncIterator
+from contextlib import suppress
 
 from wcag_assistant.config import Settings
 from wcag_assistant.generation.citations import build_sources, validate_answer
@@ -21,6 +22,7 @@ from wcag_assistant.generation.guard import (
 )
 from wcag_assistant.generation.llm import ChatModel
 from wcag_assistant.generation.prompts import (
+    ANSWER_PROMPT_VERSION,
     build_citation_retry_messages,
     build_messages,
     select_context,
@@ -42,9 +44,11 @@ from wcag_assistant.schemas import (
     Locale,
     RetrievalEvent,
     RetrievedChunk,
+    Source,
     TokenEvent,
     Usage,
 )
+from wcag_assistant.tracing import NullTracer, Tracer
 
 
 def _latency_ms(started: float) -> int:
@@ -70,8 +74,10 @@ async def stream_answer(
     settings: Settings,
     retrieval_config: RetrievalConfig | None = None,
     stream: bool = True,
+    tracer: Tracer | None = None,
 ) -> AsyncIterator[ChatEvent]:
     """Yield retrieval, token/final events for one question."""
+    tracer = tracer or NullTracer()
     started = time.perf_counter()
     language = detect_language(question) if question.strip() else settings.default_locale
 
@@ -124,6 +130,56 @@ async def stream_answer(
 
     yield RetrievalEvent(sources=sources)
 
+    with tracer.span(
+        "generate",
+        input={"question_length": len(cleaned), "sources": len(sources)},
+        generation=True,
+    ) as span:
+        async for event in _generate_events(
+            messages=messages,
+            sources=sources,
+            llm=llm,
+            settings=settings,
+            language=language,
+            started=started,
+            stream=stream,
+        ):
+            if isinstance(event, FinalEvent):
+                if span is not None:
+                    usage_details = None
+                    if event.usage is not None:
+                        usage_details = {
+                            "input": event.usage.prompt_tokens,
+                            "output": event.usage.completion_tokens,
+                            "total": event.usage.total_tokens,
+                        }
+                    with suppress(Exception):
+                        span.update(
+                            output={"text": event.text, "refused": event.refused},
+                            usage_details=usage_details,
+                            metadata={
+                                "language": event.language.value,
+                                "prompt_version": ANSWER_PROMPT_VERSION,
+                                "latency_ms": event.latency_ms,
+                            },
+                            model=settings.llm_model,
+                        )
+            elif isinstance(event, ErrorEvent) and span is not None:
+                with suppress(Exception):
+                    span.update(level="ERROR", status_message=event.code)
+            yield event
+
+
+async def _generate_events(
+    *,
+    messages: list[dict[str, str]],
+    sources: list[Source],
+    llm: ChatModel,
+    settings: Settings,
+    language: Locale,
+    started: float,
+    stream: bool,
+) -> AsyncIterator[ChatEvent]:
     usage: Usage | None = None
     if stream:
         parts: list[str] = []
@@ -200,6 +256,7 @@ async def answer_question(
     llm: ChatModel,
     settings: Settings,
     retrieval_config: RetrievalConfig | None = None,
+    tracer: Tracer | None = None,
 ) -> FinalEvent | ErrorEvent:
     """Non-streaming wrapper for evals: consume the stream and return the end."""
     result: FinalEvent | ErrorEvent | None = None
@@ -210,6 +267,7 @@ async def answer_question(
         settings=settings,
         retrieval_config=retrieval_config,
         stream=False,
+        tracer=tracer,
     ):
         if isinstance(event, (FinalEvent, ErrorEvent)):
             result = event

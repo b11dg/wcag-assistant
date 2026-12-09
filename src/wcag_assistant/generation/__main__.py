@@ -13,6 +13,7 @@ from wcag_assistant.generation.answer import stream_answer
 from wcag_assistant.generation.llm import AsyncLLMClient
 from wcag_assistant.retrieval.pipeline import RetrievalConfig, build_default_pipeline
 from wcag_assistant.schemas import ErrorEvent, FinalEvent, RetrievalEvent, TokenEvent
+from wcag_assistant.tracing import build_tracer
 
 
 async def main() -> int:
@@ -21,7 +22,8 @@ async def main() -> int:
         print("Set LLM_MODEL and LLM_API_KEY (see .env.example) before chatting.")
         return 1
 
-    retriever = build_default_pipeline(settings)
+    tracer = build_tracer(settings)
+    retriever = build_default_pipeline(settings, tracer=tracer)
     llm = AsyncLLMClient(settings)
     config = RetrievalConfig.from_settings(settings)
 
@@ -41,6 +43,7 @@ async def main() -> int:
             llm=llm,
             settings=settings,
             retrieval_config=config,
+            tracer=tracer,
         ):
             if isinstance(event, RetrievalEvent):
                 print("Sources:")
@@ -55,6 +58,7 @@ async def main() -> int:
             elif isinstance(event, ErrorEvent):
                 print(f"\nError: {event.message}")
         print()
+    tracer.shutdown()
     return 0
 
 

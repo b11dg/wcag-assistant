@@ -25,6 +25,7 @@ from wcag_assistant.retrieval.query_prep import TranslationCache, prepare_query
 from wcag_assistant.retrieval.rerank import Reranker
 from wcag_assistant.retrieval.vector import VectorHit
 from wcag_assistant.schemas import Chunk, RetrievedChunk
+from wcag_assistant.tracing import NullTracer, Tracer
 
 
 @runtime_checkable
@@ -95,8 +96,10 @@ class RetrievalPipeline:
         reranker: Reranker | None = None,
         translator: Callable[[str], str] | None = None,
         rewriter: Callable[[str], str] | None = None,
+        tracer: Tracer | None = None,
     ) -> None:
         self._vector_store = vector_store
+        self._tracer = tracer or NullTracer()
         self._bm25 = bm25_index
         self._reranker = reranker
         self._rewriter = rewriter
@@ -121,6 +124,39 @@ class RetrievalPipeline:
         config: RetrievalConfig | None = None,
     ) -> list[RetrievedChunk]:
         config = config or RetrievalConfig()
+        metadata = {
+            "use_vector": config.use_vector,
+            "use_bm25": config.use_bm25,
+            "use_rerank": config.use_rerank,
+            "use_rewrite": config.use_rewrite,
+            "parent_expansion": config.parent_expansion,
+        }
+        with self._tracer.span(
+            "retrieve",
+            input={"question_length": len(question)},
+            metadata=metadata,
+        ) as span:
+            results = self._retrieve(question, config)
+            if span is not None:
+                span.update(
+                    output={
+                        "chunks": [
+                            {
+                                "chunk_id": item.chunk.chunk_id,
+                                "sc_id": item.chunk.sc_id,
+                                "rerank_score": item.rerank_score,
+                            }
+                            for item in results
+                        ]
+                    }
+                )
+            return results
+
+    def _retrieve(
+        self,
+        question: str,
+        config: RetrievalConfig,
+    ) -> list[RetrievedChunk]:
         if config.use_rerank and self._reranker is None:
             raise ValueError("use_rerank=True but no reranker was provided")
 
@@ -181,18 +217,32 @@ class RetrievalPipeline:
         if config.use_rerank and prepared.rerank_query_is_english:
             assert self._reranker is not None
             documents = [candidate.chunk.text for candidate in pool]
-            scores = self._reranker.rerank(prepared.bm25_query, documents)
-            pool = [
-                candidate.model_copy(update={"rerank_score": float(score)})
-                for candidate, score in zip(pool, scores, strict=True)
-            ]
-            pool.sort(
-                key=lambda candidate: (
-                    -(candidate.rerank_score or 0.0),
-                    -candidate.fused_score,
-                    candidate.chunk.chunk_id,
+            with self._tracer.span(
+                "rerank",
+                input={"query_length": len(prepared.bm25_query), "documents": len(documents)},
+            ) as span:
+                scores = self._reranker.rerank(prepared.bm25_query, documents)
+                pool = [
+                    candidate.model_copy(update={"rerank_score": float(score)})
+                    for candidate, score in zip(pool, scores, strict=True)
+                ]
+                pool.sort(
+                    key=lambda candidate: (
+                        -(candidate.rerank_score or 0.0),
+                        -candidate.fused_score,
+                        candidate.chunk.chunk_id,
+                    )
                 )
-            )
+                if span is not None:
+                    span.update(
+                        output={
+                            "top_chunk_ids": [
+                                candidate.chunk.chunk_id
+                                for candidate in pool[: config.rerank_top_n]
+                            ],
+                            "scores": [round(float(score), 4) for score in scores],
+                        }
+                    )
 
         if config.parent_expansion:
             pool = self._expand_parents(pool, config.retrieve_k)
@@ -252,7 +302,11 @@ class RetrievalPipeline:
         return forced
 
 
-def build_default_pipeline(settings: Settings | None = None) -> RetrievalPipeline:
+def build_default_pipeline(
+    settings: Settings | None = None,
+    *,
+    tracer: Tracer | None = None,
+) -> RetrievalPipeline:
     """Wire the production backends from settings and the built index."""
     from wcag_assistant.index.embedder import FastEmbedEmbedder
     from wcag_assistant.retrieval.rerank import FlashrankReranker
@@ -264,6 +318,7 @@ def build_default_pipeline(settings: Settings | None = None) -> RetrievalPipelin
         vector_store=LanceVectorStore(embedder=embedder),
         bm25_index=BM25Index.from_json(),
         reranker=FlashrankReranker(settings.rerank_model),
+        tracer=tracer,
     )
 
 

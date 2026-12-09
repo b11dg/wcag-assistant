@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="title desc">
+  <title id="title">Schematic of the Langfuse span tree</title>
+  <desc id="desc">A trace contains retrieve, rerank and generate observations. Generate carries model, language, prompt version, usage and latency.</desc>
+  <rect width="760" height="320" fill="#f7f9fc"/>
+  <g font-family="system-ui, sans-serif" fill="#14213d">
+    <text x="32" y="42" font-size="20" font-weight="700">Trace: one chat request</text>
+
+    <rect x="32" y="70" width="300" height="56" rx="8" fill="#ffffff" stroke="#b9c7dd"/>
+    <text x="48" y="94" font-size="16" font-weight="700">retrieve</text>
+    <text x="48" y="113" font-size="13" fill="#4a5a75">question, retrieval config</text>
+
+    <rect x="72" y="150" width="300" height="56" rx="8" fill="#ffffff" stroke="#b9c7dd"/>
+    <text x="88" y="174" font-size="16" font-weight="700">rerank</text>
+    <text x="88" y="193" font-size="13" fill="#4a5a75">query, documents, top scores</text>
+
+    <rect x="420" y="110" width="308" height="96" rx="8" fill="#ffffff" stroke="#b9c7dd"/>
+    <text x="436" y="134" font-size="16" font-weight="700">generate</text>
+    <text x="436" y="153" font-size="13" fill="#4a5a75">model, language, prompt version</text>
+    <text x="436" y="172" font-size="13" fill="#4a5a75">usage tokens, latency, refused</text>
+    <text x="436" y="191" font-size="13" fill="#4a5a75">output text and sources</text>
+
+    <path d="M32 98 H16 V178 H72" fill="none" stroke="#0b4f9c" stroke-width="2"/>
+    <path d="M332 98 H376 V158 H420" fill="none" stroke="#0b4f9c" stroke-width="2"/>
+    <text x="32" y="290" font-size="13" fill="#4a5a75">Schematic only. Connect LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY to capture a real trace screenshot.</text>
+  </g>
+</svg>

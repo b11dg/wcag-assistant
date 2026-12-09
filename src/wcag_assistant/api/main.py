@@ -7,7 +7,7 @@ import time
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +32,7 @@ from wcag_assistant.i18n.strings import api_message
 from wcag_assistant.observability import log_event
 from wcag_assistant.retrieval.pipeline import RetrievalConfig, build_default_pipeline
 from wcag_assistant.schemas import ErrorEvent, FinalEvent
+from wcag_assistant.tracing import NullTracer, Tracer, build_tracer
 
 SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
 
@@ -42,6 +43,7 @@ class ChatState:
     limiter: InMemoryRateLimiter
     pipeline: Any | None = None
     llm: Any | None = None
+    tracer: Tracer = field(default_factory=NullTracer)
     startup_error: str | None = None
 
 
@@ -75,6 +77,7 @@ def create_app(
     pipeline: Any | None = None,
     llm: Any | None = None,
     limiter: InMemoryRateLimiter | None = None,
+    tracer: Tracer | None = None,
 ) -> FastAPI:
     """Build the API; tests inject a stub retriever and LLM."""
     settings = settings or get_settings()
@@ -83,18 +86,24 @@ def create_app(
         limiter=limiter or InMemoryRateLimiter(settings.rate_limit_per_minute),
         pipeline=pipeline,
         llm=llm,
+        tracer=tracer or build_tracer(settings),
     )
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         if state.pipeline is None:
             try:
-                state.pipeline = await asyncio.to_thread(build_default_pipeline, settings)
+                state.pipeline = await asyncio.to_thread(
+                    build_default_pipeline,
+                    settings,
+                    tracer=state.tracer,
+                )
             except Exception as exc:
                 state.startup_error = type(exc).__name__
         if state.llm is None:
             state.llm = AsyncLLMClient(settings)
         yield
+        state.tracer.shutdown()
 
     app = FastAPI(
         title="WCAG Assistant",
@@ -182,6 +191,7 @@ def create_app(
                     llm=llm,
                     settings=settings,
                     retrieval_config=retrieval_config,
+                    tracer=state.tracer,
                 ):
                     if await request.is_disconnected():
                         log_event("chat_disconnected", request_id=request_id)

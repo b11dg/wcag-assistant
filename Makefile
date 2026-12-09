@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install install-all lint format test ingest index eval eval-chunking eval-gate chat serve
+.PHONY: help install install-all lint format test ingest index eval eval-chunking eval-gate chat cost serve
 
 help:
 	@echo "install      Install core runtime + dev dependencies"
@@ -13,6 +13,7 @@ help:
 	@echo "eval-chunking Run chunking ablations C0-C3 (M5)"
 	@echo "eval-gate    Fail if retrieval hit@5 regressed (M5)"
 	@echo "chat         Terminal chat over the built index (M4)"
+	@echo "cost         Aggregate chat_final JSON logs (M8)"
 	@echo "serve        Run the FastAPI app with autoreload (M6)"
 
 install:
@@ -47,6 +48,9 @@ eval-gate:
 
 chat:
 	uv run python -m wcag_assistant.generation
+
+cost:
+	uv run python -m wcag_assistant.cost_report
 
 serve:
 	uv run uvicorn wcag_assistant.api.main:app --reload --port 8000
