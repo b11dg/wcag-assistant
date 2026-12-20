@@ -1,3 +1,5 @@
+import { IconPlayerStop, IconSend } from '@tabler/icons-react'
+import { Button, Textarea } from '@mantine/core'
 import { useRef } from 'react'
 import type { UiStrings } from '../i18n/strings'
 
@@ -39,15 +41,21 @@ export function Composer({
         send()
       }}
     >
-      <label htmlFor="question">{strings.questionLabel}</label>
-      <textarea
+      <Textarea
         id="question"
         ref={textareaRef}
+        label={strings.questionLabel}
         value={value}
         maxLength={maxLength}
         placeholder={strings.questionPlaceholder}
         aria-describedby="question-hint question-count"
-        onChange={(event) => onChange(event.target.value)}
+        autosize
+        minRows={2}
+        maxRows={6}
+        radius="lg"
+        size="md"
+        classNames={{ input: 'composer-input' }}
+        onChange={(event) => onChange(event.currentTarget.value)}
         onKeyDown={(event) => {
           if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
             event.preventDefault()
@@ -64,20 +72,28 @@ export function Composer({
         </p>
         <div className="composer-buttons">
           {streaming && (
-            <button
+            <Button
               type="button"
-              className="button button-secondary"
+              variant="default"
+              radius="xl"
+              leftSection={<IconPlayerStop size={16} aria-hidden="true" />}
               onClick={() => {
                 onStop()
                 textareaRef.current?.focus()
               }}
             >
               {strings.stop}
-            </button>
+            </Button>
           )}
-          <button type="submit" className="button button-primary" disabled={!canSend}>
+          <Button
+            type="submit"
+            radius="xl"
+            disabled={!canSend}
+            leftSection={<IconSend size={16} aria-hidden="true" />}
+            className="btn-primary-glow"
+          >
             {strings.send}
-          </button>
+          </Button>
         </div>
       </div>
     </form>

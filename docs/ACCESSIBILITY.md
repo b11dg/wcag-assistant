@@ -8,7 +8,16 @@ The demo GIF is [`docs/demo.gif`](demo.gif).
 
 ## Implemented features
 
-- Landmarks: `header`, `main`, `footer`; one `h1`; headings in order.
+- Light-only design system built on Mantine 9 (ready-made accessible
+  components, focus rings, inputs, buttons, badges) with Manrope/Inter variable
+  fonts and Tabler icons. The previous automatic dark theme was removed.
+- Two routes: landing at `/` (hero, features, how it works, examples, CTA) and
+  the chat at `/chat` (deep links are served by FastAPI; examples navigate to
+  `/chat?q=...` with the question pre-filled).
+- Chat uses document-level scrolling instead of a fixed inner scroll box; the
+  composer is sticky at the bottom, messages grow naturally and auto-scroll only
+  while the user is near the bottom.
+- Landmarks: `header`, `main`, `footer`; one `h1` per page; headings in order.
 - Skip link to `#main`.
 - Interface language switcher (RU/UA/EN); `<html lang>` uses BCP-47 (`ru`,
   `uk`, `en`) while the internal locale code for Ukrainian remains `ua`.
@@ -53,37 +62,43 @@ npm run test:e2e
 ```
 
 Covered against a stub SSE API:
-- the full send → sources → answer flow with axe checks before and after;
+- landing page has no axe violations and an example button opens
+  `/chat?q=...` with the question pre-filled;
+- the full send → sources → answer flow on `/chat` with axe checks before and
+  after;
 - skip link is the first tab stop;
 - language switcher changes `<html lang>` to `uk`;
-- no horizontal overflow at 320 CSS px;
-- no horizontal overflow with the root font size at 200%.
+- no horizontal overflow at 320 CSS px and with the root font size at 200%
+  (chat layout);
+- no blank space below the footer after several messages.
 
 ### Contrast check
 
-Computed for the design tokens (WCAG AA text needs 4.5:1; large text 3:1):
+Computed for the light-only design tokens (WCAG AA text needs 4.5:1; large text
+3:1):
 
 | Pair | Ratio |
 | --- | ---: |
-| Light text / background | 15.15 |
-| Light text / surface | 15.97 |
-| Light muted / background | 6.61 |
-| White / accent button | 8.04 |
-| Light accent link / surface | 8.04 |
-| Dark text / background | 16.30 |
-| Dark text / surface | 14.58 |
-| Dark muted / surface | 8.90 |
-| Dark accent button text / accent | 8.26 |
-| Light focus ring / surface | 5.02 |
-| Dark focus ring / background | 10.69 |
+| Ink `#101828` / page background `#f6f7fb` | 16.58 |
+| Ink / surface `#ffffff` | 17.75 |
+| Muted `#475467` / page background | 7.18 |
+| Muted / surface | 7.69 |
+| White / brand button `#4338ca` | 7.90 |
+| Brand link `#4338ca` / surface | 7.90 |
+| Brand strong `#3730a3` / brand soft `#eef2ff` | 8.88 |
+| Level A badge `#0b5a52` / `#e6f5f2` | 7.20 |
+| Level AA badge `#3730a3` / `#eef2ff` | 8.88 |
+| Level AAA badge `#5b21b6` / `#f4f0ff` | 8.02 |
+| CTA note `#e0e7ff` / CTA gradient mid `#4338ca` | 6.41 |
+| Error `#b42318` / notice background `#fff6e8` | 6.14 |
 
 ## Manual checklist
 
 Status in this environment (macOS 12, Chromium 1091 via Playwright 1.40):
 
 - **Keyboard-only:** partially verified automatically (skip link, language
-  switcher, 320px/200% layout). A full human pass through examples → textarea →
-  Send → sources → Stop is **still pending**.
+  switcher, 320px/200% layout). A full human pass through landing → chat →
+  examples → textarea → Send → sources → Stop is **still pending**.
 - **VoiceOver (macOS):** **not run**. Screen-reader automation is not available
   in this environment, and a recorded VoiceOver session must be done by a human.
   Checklist:

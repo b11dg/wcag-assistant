@@ -14,7 +14,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -329,8 +329,14 @@ def _mount_frontend(app: FastAPI, directory: str) -> None:
     to the structured ``not_found`` body, which keeps unknown routes consistent.
     """
     dist = Path(directory)
-    if not (dist / "index.html").is_file():
+    index = dist / "index.html"
+    if not index.is_file():
         return
+
+    @app.get("/chat", include_in_schema=False)
+    async def spa_chat() -> FileResponse:
+        return FileResponse(index)
+
     app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
 
 

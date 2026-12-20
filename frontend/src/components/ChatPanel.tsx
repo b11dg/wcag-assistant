@@ -1,7 +1,6 @@
 import type { UiStrings } from '../i18n/strings'
 import type { ChatMessage } from '../types'
 import { Composer } from './Composer'
-import { ExampleQuestions } from './ExampleQuestions'
 import { MessageList } from './MessageList'
 
 interface ChatPanelProps {
@@ -13,7 +12,6 @@ interface ChatPanelProps {
   onChangeDraft: (value: string) => void
   onSubmit: () => void
   onStop: () => void
-  onSelectExample: (question: string) => void
 }
 
 export function ChatPanel({
@@ -25,21 +23,21 @@ export function ChatPanel({
   onChangeDraft,
   onSubmit,
   onStop,
-  onSelectExample,
 }: ChatPanelProps) {
   return (
     <section className="chat-panel" aria-label={strings.mainLabel}>
       <MessageList messages={messages} strings={strings} />
-      <ExampleQuestions strings={strings} onSelect={onSelectExample} />
-      <Composer
-        value={draft}
-        maxLength={maxLength}
-        streaming={streaming}
-        strings={strings}
-        onChange={onChangeDraft}
-        onSubmit={onSubmit}
-        onStop={onStop}
-      />
+      <div className="composer-sticky">
+        <Composer
+          value={draft}
+          maxLength={maxLength}
+          streaming={streaming}
+          strings={strings}
+          onChange={onChangeDraft}
+          onSubmit={onSubmit}
+          onStop={onStop}
+        />
+      </div>
     </section>
   )
 }

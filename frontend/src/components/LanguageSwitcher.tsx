@@ -1,3 +1,4 @@
+import { NativeSelect } from '@mantine/core'
 import { LANGUAGE_OPTIONS } from '../i18n/strings'
 import type { Locale } from '../types'
 
@@ -10,20 +11,15 @@ interface LanguageSwitcherProps {
 export function LanguageSwitcher({ locale, label, onChange }: LanguageSwitcherProps) {
   return (
     <div className="language-switcher">
-      <label htmlFor="interface-language">{label}</label>
-      <div className="select-wrapper">
-        <select
-          id="interface-language"
-          value={locale}
-          onChange={(event) => onChange(event.target.value as Locale)}
-        >
-          {LANGUAGE_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </div>
+      <NativeSelect
+        id="interface-language"
+        label={label}
+        value={locale}
+        data={LANGUAGE_OPTIONS}
+        size="sm"
+        radius="md"
+        onChange={(event) => onChange(event.currentTarget.value as Locale)}
+      />
     </div>
   )
 }

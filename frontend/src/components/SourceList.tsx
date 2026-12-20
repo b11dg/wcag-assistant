@@ -1,3 +1,4 @@
+import { IconBooks } from '@tabler/icons-react'
 import type { UiStrings } from '../i18n/strings'
 import type { Source } from '../types'
 import { SourceCard } from './SourceCard'
@@ -13,6 +14,7 @@ export function SourceList({ sources, messageId, strings }: SourceListProps) {
   return (
     <section className="sources" aria-labelledby={headingId}>
       <h4 id={headingId} className="sources-title">
+        <IconBooks size={15} aria-hidden="true" />
         {strings.sourcesTitle}
       </h4>
       <ul className="source-list">

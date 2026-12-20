@@ -42,8 +42,19 @@ test.beforeEach(async ({ page }) => {
   )
 })
 
-test('chat flow has no axe violations before and after an answer', async ({ page }) => {
+test('landing page has no axe violations and opens chat with an example', async ({ page }) => {
   await page.goto('/')
+
+  const initial = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+  expect(initial.violations).toEqual([])
+
+  await page.getByRole('button', { name: 'How large must touch targets be?' }).click()
+  await expect(page).toHaveURL(/\/chat\?q=/)
+  await expect(page.getByLabel('Your question')).toHaveValue('How large must touch targets be?')
+})
+
+test('chat flow has no axe violations before and after an answer', async ({ page }) => {
+  await page.goto('/chat')
 
   const initial = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
   expect(initial.violations).toEqual([])
@@ -59,8 +70,8 @@ test('chat flow has no axe violations before and after an answer', async ({ page
   expect(after.violations).toEqual([])
 })
 
-test('skip link, language switcher and 320px reflow work', async ({ page }) => {
-  await page.goto('/')
+test('skip link, language switcher and reflow work', async ({ page }) => {
+  await page.goto('/chat')
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
@@ -86,9 +97,8 @@ test('skip link, language switcher and 320px reflow work', async ({ page }) => {
   expect(zoomOverflow).toBe(false)
 })
 
-
 test('does not add blank space below the footer after several messages', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/chat')
 
   for (let index = 0; index < 4; index += 1) {
     await page.getByLabel('Your question').fill(`Question ${index + 1}`)

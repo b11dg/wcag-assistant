@@ -27,7 +27,9 @@ This file is the starting point for a new session. Read it together with
   - `ingest/`, `index/`, `retrieval/`, `generation/`, `api/`, `i18n/`
   - `tracing.py` — optional Langfuse (`NullTracer` without keys)
   - `cost_report.py` — `make cost`
-- `frontend/` — Vite + React + TypeScript chat UI and Playwright tests.
+- `frontend/` — Vite + React 19 + TypeScript UI. Light-only design system based
+  on Mantine 9, Manrope/Inter fonts and Tabler icons: landing at `/`, chat at
+  `/chat`. Playwright + axe e2e tests.
 - `evals/` — 42-question draft golden set, harness, bilingual `REPORT.md`,
   `ANALYSIS.md`, chunking ablations, CI baseline/gate.
 - `docs/` — `ACCESSIBILITY.md`, `demo.gif`, `langfuse-trace.svg`, this handoff.
@@ -137,8 +139,10 @@ Notes:
 ## Status and verification
 
 - Python: **133 tests** pass; ruff/format clean.
-- Frontend: **16 Vitest/jest-axe** tests, **3 Playwright + axe** tests; lint and
-  build pass.
+- Frontend: **19 Vitest/jest-axe** tests, **4 Playwright + axe** tests; lint and
+  build pass. The UI was redesigned (light Mantine theme, landing `/` + chat
+  `/chat`, full-page scrolling with sticky composer); FastAPI serves `/chat` for
+  deep links.
 - Docker: image built and smoke-tested locally with the legacy builder (no buildx
   on this machine; `docker/setup-buildx-action` handles CI). In-container checks:
   `index_loaded:true`, SPA at `/`, `/api/sc/2.5.8`, structured JSON 404, and no
@@ -167,8 +171,10 @@ Notes:
   promising but not adopted until labels are verified.
 - Rate limit is in-memory per process; body limit checks `Content-Length`;
   retrieval is synchronous inside the async endpoint.
-- Frontend v1 has a fixed chat layout; landing page + separate chat page and the
-  double-scroll UX rework are deferred to v2.
+- Frontend now has a landing page (`/`) and a separate chat page (`/chat`) with
+  document-level scrolling and a sticky composer. The theme is light-only (dark
+  mode was intentionally removed). Manual keyboard/VoiceOver passes remain
+  pending (see `docs/ACCESSIBILITY.md`).
 - M8 added a span schematic, not a real Langfuse screenshot.
 - M9 deploy is **done on Modal** (free credits, scale-to-zero): health, SPA,
   `/api/sc/2.5.8`, RU/UA chat and an off-topic refusal were verified on

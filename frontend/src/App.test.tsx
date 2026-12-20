@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import App from './App'
 import type { FinalEvent, Source } from './types'
@@ -49,12 +50,35 @@ function sseResponse(body: string): Response {
   })
 }
 
-function renderApp() {
+function renderApp(path = '/chat') {
   window.localStorage.setItem('wcag-assistant-locale', 'en')
-  return render(<App />)
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  )
 }
 
 describe('App', () => {
+  it('renders the landing page with no axe violations', async () => {
+    const { container } = renderApp('/')
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Accessibility answers you can trust/ }),
+    ).toBeInTheDocument()
+    expect((await axe(container)).violations).toEqual([])
+  })
+
+  it('navigates from the landing page to the chat', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    await user.click(screen.getAllByRole('link', { name: 'Open chat' })[0])
+
+    expect(await screen.findByLabelText('Your question')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /WCAG 2.2/ })).toBeInTheDocument()
+  })
+
   it('streams an answer, renders citation links and announces completion once', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse(sseBody())))
     const user = userEvent.setup()
@@ -117,6 +141,12 @@ describe('App', () => {
         'The assistant could not find the answer in the available sources.',
       ),
     )
+  })
+
+  it('prefills the question from the landing example link', () => {
+    renderApp(`/chat?q=${encodeURIComponent('How large must touch targets be?')}`)
+
+    expect(screen.getByLabelText('Your question')).toHaveValue('How large must touch targets be?')
   })
 
   it('has no axe violations in the initial state', async () => {
