@@ -10,10 +10,15 @@ This file is the starting point for a new session. Read it together with
   tracing and cost report. M9 packaging: multi-stage `Dockerfile` (Node build,
   locked `uv` deps, in-image index build, pre-warmed model caches), static SPA
   serving, non-root runtime with `HEALTHCHECK`, `docker-compose.yml`, and a CI
-  PR job that builds the image without pushing.
-- **Next:** M9 deploy (choose host, push image or connect repo, run RU/UA/refusal
-  smoke tests, add demo URL) and M10 README polish. Do not start either until the
-  user asks.
+  PR job that builds the image without pushing. **M9 deploy is done on Modal**
+  (workspace `nickybondarinno`, scale-to-zero) — live demo:
+  <https://nickybondarinno--wcag-assistant-api.modal.run>; runbook:
+  `docs/DEPLOY_MODAL.md`. Alternatives are prepared: `render.yaml` +
+  `docs/DEPLOY_RENDER.md` (2 GB Standard plan) and Oracle Cloud:
+  `docker-compose.prod.yml`, `deploy/Caddyfile`, systemd unit,
+  `docs/DEPLOY_ORACLE.md`.
+- **Next:** M10 README polish (and optionally an Oracle/Render deploy). Do not
+  start until the user asks.
 - Current branch: `main`. Check `git log --oneline -10` for the latest commits.
 
 ## Repository layout
@@ -26,7 +31,14 @@ This file is the starting point for a new session. Read it together with
 - `evals/` — 42-question draft golden set, harness, bilingual `REPORT.md`,
   `ANALYSIS.md`, chunking ablations, CI baseline/gate.
 - `docs/` — `ACCESSIBILITY.md`, `demo.gif`, `langfuse-trace.svg`, this handoff.
-- `Dockerfile`, `docker-compose.yml`, `.dockerignore` — M9 packaging.
+- `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `requirements.txt` — M9
+  packaging (`requirements.txt` is a `uv export --all-extras` mirror; `uv.lock`
+  is canonical).
+- `render.yaml`, `docs/DEPLOY_RENDER.md` — Render blueprint (2 GB plan).
+- `deploy/modal_app.py`, `docs/DEPLOY_MODAL.md` — live Modal deployment.
+- `docker-compose.prod.yml`, `deploy/`, `docs/DEPLOY_ORACLE.md` — production
+  stack (Caddy TLS, systemd) for Oracle Cloud.
+
 - `PLAN.md` — detailed milestone plan; **not committed** (personal notes).
 - `data/raw/` — committed W3C snapshots; `data/processed/` and `data/index/`
   are generated and ignored.
@@ -67,6 +79,24 @@ The image rebuilds the index from the committed `data/raw` snapshot and warms
 `/app/models/{fastembed,flashrank}`, so no local `data/index` or model download is
 needed at run time. `.env` is read at run time and is not copied into the image.
 
+Production stack (Oracle VM; Caddy handles HTTPS; set `DOMAIN` in `.env`):
+
+```bash
+make deploy-build
+make deploy-up
+```
+
+See `docs/DEPLOY_ORACLE.md` for the full runbook.
+
+Modal deploy (already authenticated; injects `.env` as a Modal Secret):
+
+```bash
+modal deploy deploy/modal_app.py
+```
+
+Live URL: <https://nickybondarinno--wcag-assistant-api.modal.run>. Render
+blueprint (`render.yaml`) is available via `docs/DEPLOY_RENDER.md`.
+
 Useful:
 
 - `make chat` — terminal chat.
@@ -81,7 +111,7 @@ The current local development setup points at **OpenRouter**, not Ollama:
 ```env
 LLM_BASE_URL=https://openrouter.ai/api/v1
 LLM_MODEL=nvidia/nemotron-3.5-lightning:free
-MAX_OUTPUT_TOKENS=1500
+MAX_OUTPUT_TOKENS=4000
 LANGFUSE_HOST=https://cloud.langfuse.com
 LANGFUSE_PUBLIC_KEY=...
 LANGFUSE_SECRET_KEY=...
@@ -96,7 +126,9 @@ Notes:
   URL now; keep `LANGFUSE_HOST` or teach `Settings` the alias if the SDK wins out.
 - The free model is rate-limited upstream sometimes; the client retries 3 times.
   Switch `LLM_MODEL` to another free model or use credits/BYOK if it persists.
-- Reasoning models need a larger `MAX_OUTPUT_TOKENS`; 1500 is the current value.
+- Reasoning models need a larger `MAX_OUTPUT_TOKENS`; 4000 is the current value.
+  1500 caused RU answers to hit the cap with no citation, which the app treated
+  as a refusal.
 - Langfuse keys are optional. Without them `NullTracer` is used and nothing is
   sent anywhere.
 - Ollama is **not** used now; it was only a local smoke-test fallback.
@@ -133,8 +165,14 @@ Notes:
 - Frontend v1 has a fixed chat layout; landing page + separate chat page and the
   double-scroll UX rework are deferred to v2.
 - M8 added a span schematic, not a real Langfuse screenshot.
-- M9 deploy is **not done**: host not chosen yet, no image pushed, no demo URL.
-  The CI image-build job runs only on `pull_request` and never pushes.
+- M9 deploy is **done on Modal** (free credits, scale-to-zero): health, SPA,
+  `/api/sc/2.5.8`, RU/UA chat and an off-topic refusal were verified on
+  2026-12-20. Oracle is still not deployed (no VM), and Render is not deployed
+  (its 512 MB Free/Starter tiers cannot hold the image). The CI image-build job
+  runs only on `pull_request` and never pushes.
+- Measured image footprint: ~1.04 GiB working set idle, ~21 s startup on an
+  emulated VM. This rules out 512 MB/1 GB free tiers; Modal uses 2 GB, Render
+  needs the 2 GB Standard plan, Oracle uses the 2 OCPU / 4 GB A1 shape.
 - The Docker build downloads the embedding/rerank models and embeds the index, so
   the first CI build is slow; the buildx GHA cache (`type=gha`) mitigates reruns.
 

@@ -27,6 +27,8 @@ frontend/test-results/
 tests/
 evals/
 docs/
+deploy/
 .github/
+docker-compose*.yml
 PLAN.md
 AGENTS.md

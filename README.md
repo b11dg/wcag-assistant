@@ -7,9 +7,10 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 
 > Статус: этапы **M0–M8** (каркас, ингест, индексация, гибридный поиск,
 > генерация с цитатами, eval-харнесс, SSE API, доступный веб-чат,
-> наблюдаемость и стоимость) и **M9** в части упаковки: многостадийный Docker
-> образ, `docker compose` и CI-сборка. Осталось развернуть демо на выбранном
-> хосте и обновить README-полировку (M10).
+> наблюдаемость и стоимость) и **M9**: многостадийный Docker образ,
+> `docker compose`, CI-сборка и **деплой на Modal**. Демо:
+> <https://nickybondarinno--wcag-assistant-api.modal.run>. Осталась
+> README-полировка (M10).
 
 ## Языки
 
@@ -118,6 +119,14 @@ docker compose down
 имеет `HEALTHCHECK` на `/api/health`; секреты берутся из `.env` во время запуска
 и не попадают в образ.
 
+Демо развёрнуто на Modal (бесплатные кредиты, scale-to-zero):
+<https://nickybondarinno--wcag-assistant-api.modal.run> —
+[`docs/DEPLOY_MODAL.md`](docs/DEPLOY_MODAL.md). Готовые варианты для других
+хостов: [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md) (`render.yaml`, нужен
+тариф 2 GB) и [`docs/DEPLOY_ORACLE.md`](docs/DEPLOY_ORACLE.md) (ARM64, Caddy +
+HTTPS). Зависимости также экспортированы в `requirements.txt`; канонический
+lock-файл — `uv.lock`.
+
 На Intel macOS с macOS < 13 пин `onnxruntime` автоматически понижается до
 `1.19.2` (у `1.23.2` нет wheels для `macosx_12_0_x86_64`); на остальных
 платформах используется `1.23.2`. Если установка всё же невозможна — используйте
@@ -161,9 +170,10 @@ WCAG 2.2 questions in the language of the question, grounds every answer in
 official W3C material, and cites the exact success criteria. If the sources do
 not contain the answer, it says so. **Status: M0–M8 (scaffold, corpus ingestion,
 indexing, hybrid retrieval, grounded answers, eval harness, SSE API, accessible
-web chat, observability and cost) plus the M9 packaging (multi-stage Docker
-image, `docker compose`, CI image build). Deploying the demo and the M10 README
-polish are still pending.**
+web chat, observability and cost) plus M9 (multi-stage Docker image,
+`docker compose`, CI image build and the Modal deployment). Live demo:
+<https://nickybondarinno--wcag-assistant-api.modal.run>. The M10 README polish
+remains.**
 
 ## Languages
 
@@ -268,6 +278,14 @@ dependencies (`uv.lock`), builds the index from the committed W3C snapshot, and
 pre-downloads the embedding and rerank models. The runtime is non-root, exposes a
 `HEALTHCHECK` on `/api/health`, and reads secrets from `.env` at run time (they
 are never baked into the image).
+
+The demo is deployed on Modal (free credits, scale-to-zero):
+<https://nickybondarinno--wcag-assistant-api.modal.run> —
+[`docs/DEPLOY_MODAL.md`](docs/DEPLOY_MODAL.md). Alternative host runbooks:
+[`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md) (`render.yaml`, 2 GB plan
+required) and [`docs/DEPLOY_ORACLE.md`](docs/DEPLOY_ORACLE.md) (ARM64, Caddy +
+HTTPS). Dependencies are also exported to `requirements.txt`; `uv.lock` remains
+the canonical lockfile.
 
 On Intel macOS before macOS 13 the `onnxruntime` pin falls back to `1.19.2`
 (`1.23.2` has no `macosx_12_0_x86_64` wheel); other platforms use `1.23.2`. If

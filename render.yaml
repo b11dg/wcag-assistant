@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: wcag-assistant
+    runtime: docker
+    # The image embeds the embedding and rerank models and needs ~1.04 GiB at
+    # idle. Render's 512 MB Free/Starter instances cannot hold it; Standard is
+    # the smallest plan that fits.
+    plan: standard
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LLM_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: MAX_OUTPUT_TOKENS
+        value: "4000"
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com

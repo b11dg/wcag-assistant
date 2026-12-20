@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install install-all lint format test ingest index eval eval-chunking eval-gate chat cost serve
+.PHONY: help install install-all lint format test ingest index eval eval-chunking eval-gate chat cost serve deploy-build deploy-up deploy-down
 
 help:
 	@echo "install      Install core runtime + dev dependencies"
@@ -15,6 +15,9 @@ help:
 	@echo "chat         Terminal chat over the built index (M4)"
 	@echo "cost         Aggregate chat_final JSON logs (M8)"
 	@echo "serve        Run the FastAPI app with autoreload (M6)"
+	@echo "deploy-build Build the production image (M9)"
+	@echo "deploy-up    Start app + Caddy from docker-compose.prod.yml (M9)"
+	@echo "deploy-down  Stop the production stack (M9)"
 
 install:
 	uv sync --all-groups
@@ -54,3 +57,12 @@ cost:
 
 serve:
 	uv run uvicorn wcag_assistant.api.main:app --reload --port 8000
+
+deploy-build:
+	docker compose -f docker-compose.prod.yml build
+
+deploy-up:
+	docker compose -f docker-compose.prod.yml up -d
+
+deploy-down:
+	docker compose -f docker-compose.prod.yml down
