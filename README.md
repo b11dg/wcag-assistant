@@ -121,7 +121,9 @@ docker compose down
 
 Демо развёрнуто на Modal (бесплатные кредиты, scale-to-zero):
 <https://nickybondarinno--wcag-assistant-api.modal.run> —
-[`docs/DEPLOY_MODAL.md`](docs/DEPLOY_MODAL.md). Готовые варианты для других
+[`docs/DEPLOY_MODAL.md`](docs/DEPLOY_MODAL.md). После пуша в `main` GitHub
+Actions прогоняет Python/frontend/Docker-проверки и при успехе автоматически
+передеплоит приложение на Modal. Готовые варианты для других
 хостов: [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md) (`render.yaml`, нужен
 тариф 2 GB) и [`docs/DEPLOY_ORACLE.md`](docs/DEPLOY_ORACLE.md) (ARM64, Caddy +
 HTTPS). Зависимости также экспортированы в `requirements.txt`; канонический
@@ -281,7 +283,9 @@ are never baked into the image).
 
 The demo is deployed on Modal (free credits, scale-to-zero):
 <https://nickybondarinno--wcag-assistant-api.modal.run> —
-[`docs/DEPLOY_MODAL.md`](docs/DEPLOY_MODAL.md). Alternative host runbooks:
+[`docs/DEPLOY_MODAL.md`](docs/DEPLOY_MODAL.md). On pushes to `main`, GitHub
+Actions runs the Python, frontend and Docker checks and redeploys to Modal when
+they are green. Alternative host runbooks:
 [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md) (`render.yaml`, 2 GB plan
 required) and [`docs/DEPLOY_ORACLE.md`](docs/DEPLOY_ORACLE.md) (ARM64, Caddy +
 HTTPS). Dependencies are also exported to `requirements.txt`; `uv.lock` remains

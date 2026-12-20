@@ -1,7 +1,8 @@
 """Modal deployment wrapper.
 
-Builds the same Dockerfile image used locally/Oracle, injects `.env` as a
-Modal Secret, and serves the FastAPI app with scale-to-zero (sleeps when idle).
+Builds the same Dockerfile image used locally/Oracle, injects the
+`wcag-assistant-env` Modal Secret, and serves the FastAPI app with scale-to-zero
+(sleeps when idle).
 """
 
 import os
@@ -12,7 +13,7 @@ app = modal.App("wcag-assistant")
 
 image = modal.Image.from_dockerfile("Dockerfile")
 
-secret = modal.Secret.from_dotenv(".env") if modal.is_local() else modal.Secret.from_dict({})
+secret = modal.Secret.from_name("wcag-assistant-env")
 
 
 def _build_asgi():

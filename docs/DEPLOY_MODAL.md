@@ -37,8 +37,18 @@ modal deploy deploy/modal_app.py
 ```
 
 The wrapper builds the repository `Dockerfile` with
-`modal.Image.from_dockerfile`, injects `.env` as a Modal Secret, and serves
-`wcag_assistant.api.main.create_app()` through `@modal.asgi_app()`.
+`modal.Image.from_dockerfile`, injects the `wcag-assistant-env` Modal Secret, and
+serves `wcag_assistant.api.main.create_app()` through `@modal.asgi_app()`.
+
+Create or update that Secret from `.env` when app env vars change:
+
+```bash
+modal secret create wcag-assistant-env --from-dotenv .env --force
+```
+
+GitHub Actions deploys automatically on pushes to `main` after the Python,
+frontend and Docker jobs pass, using the `MODAL_TOKEN_ID` and
+`MODAL_TOKEN_SECRET` repository secrets.
 
 ## Notes
 

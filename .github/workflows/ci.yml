@@ -80,7 +80,6 @@ jobs:
         run: npm run build
 
   docker:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -112,3 +111,26 @@ jobs:
           echo "health endpoint did not become ready"
           docker logs wcag-ci
           exit 1
+
+  deploy-modal:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lint-and-test, frontend, docker]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: modal-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Modal CLI
+        run: pip install "modal==1.7.1"
+
+      - name: Deploy to Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: modal deploy deploy/modal_app.py

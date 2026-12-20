@@ -143,8 +143,13 @@ Notes:
   on this machine; `docker/setup-buildx-action` handles CI). In-container checks:
   `index_loaded:true`, SPA at `/`, `/api/sc/2.5.8`, structured JSON 404, and no
   model downloads at startup (fastembed + Flashrank caches baked into the image).
-- CI: Python job (offline corpus → index → retrieval gate → pytest) and frontend
-  job (lint/test/axe e2e/build) are configured and were green before M8.
+- CI: Python job (offline corpus → index → retrieval gate → pytest), frontend
+  job (lint/test/axe e2e/build) and Docker job (image build + `/api/health`
+  smoke test) run on pushes and PRs. On a push to `main`, after all three pass,
+  the `deploy-modal` job runs `modal deploy` using the `wcag-assistant-env`
+  Modal Secret and the `MODAL_TOKEN_ID`/`MODAL_TOKEN_SECRET` GitHub secrets.
+  Update the Modal Secret after changing `.env`:
+  `modal secret create wcag-assistant-env --from-dotenv .env --force`.
 - Langfuse: `LangfuseTracer` initializes when keys are present; spans
   `retrieve → rerank` and `generate` carry usage/latency/refused. A real trace
   screenshot is still missing because it needs a Langfuse account.
