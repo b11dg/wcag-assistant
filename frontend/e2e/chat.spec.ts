@@ -30,6 +30,7 @@ const SSE = [
 ].join('')
 
 test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.addInitScript(() => {
     window.localStorage.setItem('wcag-assistant-locale', 'en')
   })
