@@ -84,6 +84,7 @@ export interface UiStrings {
   auditHtmlPlaceholder: string
   auditRun: string
   auditRunning: string
+  auditLoadingHint: string
   auditInsertExample: string
   auditCharCount: (used: number, max: number) => string
   auditResultsTitle: string
@@ -184,7 +185,7 @@ const RU: UiStrings = {
   conversationLabel: 'История диалога',
   emptyStateTitle: 'Чем помочь с доступностью?',
   emptyState:
-    'Задайте вопрос о WCAG 2.2 — о контрасте, клавиатурной навигации или размере целей. Каждый ответ будет со ссылками на W3C.',
+    'Задайте любой вопрос о WCAG 2.2 — например, о контрасте, клавиатурной навигации, размере целей и многом другом. Каждый ответ будет со ссылками на W3C.',
   languageLabel: 'Язык интерфейса',
   examplesTitle: 'Примеры вопросов',
   examples: [
@@ -225,6 +226,7 @@ const RU: UiStrings = {
   auditHtmlPlaceholder: '<section>\n  <img src="photo.jpg">\n  <button><svg></svg></button>\n</section>',
   auditRun: 'Проверить HTML',
   auditRunning: 'Проверяем…',
+  auditLoadingHint: 'Запускаем axe-core и готовим объяснения — это может занять до минуты.',
   auditInsertExample: 'Вставить пример',
   auditCharCount: (used, max) => `${used} из ${max} символов`,
   auditResultsTitle: 'Результаты проверки',
@@ -317,7 +319,7 @@ const UA: UiStrings = {
   conversationLabel: 'Історія діалогу',
   emptyStateTitle: 'Чим допомогти з доступністю?',
   emptyState:
-    'Поставте питання про WCAG 2.2 — про контраст, клавіатурну навігацію або розмір цілей. Кожна відповідь буде з посиланнями на W3C.',
+    'Поставте будь-яке питання про WCAG 2.2 — наприклад, про контраст, клавіатурну навігацію, розмір цілей тощо. Кожна відповідь буде з посиланнями на W3C.',
   languageLabel: 'Мова інтерфейсу',
   examplesTitle: 'Приклади питань',
   examples: [
@@ -358,6 +360,7 @@ const UA: UiStrings = {
   auditHtmlPlaceholder: '<section>\n  <img src="photo.jpg">\n  <button><svg></svg></button>\n</section>',
   auditRun: 'Перевірити HTML',
   auditRunning: 'Перевіряємо…',
+  auditLoadingHint: 'Запускаємо axe-core і готуємо пояснення — це може зайняти до хвилини.',
   auditInsertExample: 'Вставити приклад',
   auditCharCount: (used, max) => `${used} з ${max} символів`,
   auditResultsTitle: 'Результати перевірки',
@@ -450,7 +453,7 @@ const EN: UiStrings = {
   conversationLabel: 'Conversation history',
   emptyStateTitle: 'What can I help you with?',
   emptyState:
-    'Ask a WCAG 2.2 question — about contrast, keyboard navigation or target sizes, for example. Every answer links back to W3C.',
+    'Ask any WCAG 2.2 question — for example, about contrast, keyboard navigation, target sizes and more. Every answer links back to W3C.',
   languageLabel: 'Interface language',
   examplesTitle: 'Example questions',
   examples: [
@@ -491,6 +494,7 @@ const EN: UiStrings = {
   auditHtmlPlaceholder: '<section>\n  <img src="photo.jpg">\n  <button><svg></svg></button>\n</section>',
   auditRun: 'Audit HTML',
   auditRunning: 'Auditing…',
+  auditLoadingHint: 'Running axe-core and preparing explanations — this can take up to a minute.',
   auditInsertExample: 'Insert example',
   auditCharCount: (used, max) => `${used} of ${max} characters`,
   auditResultsTitle: 'Audit results',

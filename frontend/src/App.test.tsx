@@ -198,6 +198,35 @@ describe('App', () => {
     expect((await axe(container)).violations).toEqual([])
   })
 
+  it('shows animated loading and skeleton cards while auditing', async () => {
+    let resolveFetch: ((value: Response) => void) | undefined
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            resolveFetch = resolve
+          }),
+      ),
+    )
+    const user = userEvent.setup()
+    const { container } = renderApp('/audit')
+
+    await user.click(screen.getByRole('button', { name: 'Insert example' }))
+    await user.click(screen.getByRole('button', { name: 'Audit HTML' }))
+
+    expect(container.querySelector('.audit-loading-text')).not.toBeNull()
+    expect(container.querySelectorAll('.skeleton-card').length).toBe(2)
+
+    resolveFetch?.(
+      new Response(JSON.stringify({ violations: [], language: 'en', latency_ms: 1 }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+    )
+    await screen.findByRole('heading', { name: 'No violations found' })
+  })
+
   it('has no axe violations in the initial state', async () => {
     const { container } = renderApp()
 

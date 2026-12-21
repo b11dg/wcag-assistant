@@ -17,7 +17,11 @@ The demo GIF is [`docs/demo.gif`](demo.gif).
   pre-filled).
 - Chat uses document-level scrolling instead of a fixed inner scroll box; the
   composer sits in normal flow after the messages (no overlay) and the page
-  auto-scrolls only while the user is near the bottom. Refusal answers show no
+  auto-scrolls only while the user is near the bottom.
+- Loading animations (chat typing dots, audit typing dots + shimmer skeletons,
+  button spinner, scroll reveals, message/card entrances) are decorative or
+  mirrored by the polite live region; all animations and transitions are
+  disabled under `prefers-reduced-motion`. Refusal answers show no
   source list; all links/buttons/selects use a pointer cursor and the header
   language switcher is a compact select with an accessible name.
 - Landmarks: `header`, `main`, `footer`; one `h1` per page; headings in order.

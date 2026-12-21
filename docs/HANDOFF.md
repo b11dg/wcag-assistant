@@ -139,7 +139,7 @@ Notes:
 ## Status and verification
 
 - Python: **143 tests** pass; ruff/format clean.
-- Frontend: **20 Vitest/jest-axe** tests, **5 Playwright + axe** tests; lint and
+- Frontend: **21 Vitest/jest-axe** tests, **5 Playwright + axe** tests; lint and
   build pass. Playwright 1.52 + Chromium is installed for Python audit tests
   (pinned for macOS 12 compatibility); Docker/CI install Chromium as well. The UI was redesigned (light Mantine theme, landing `/` + chat
   `/chat`, full-page scrolling with sticky composer); FastAPI serves `/chat` for
@@ -174,6 +174,10 @@ Notes:
   retrieval is synchronous inside the async endpoint.
 - Default UI/API locale is Ukrainian (`ua`); the frontend no longer
   auto-detects the browser language on first visit.
+- Motion: landing sections reveal on scroll (IntersectionObserver), hero
+  preview floats gently, chat messages and audit cards fade in, the audit form
+  shows typing dots + shimmer skeleton cards while waiting and a spinner in the
+  submit button. All motion is disabled under `prefers-reduced-motion`.
 - Frontend now has a landing page (`/`), chat (`/chat`) and HTML audit
   (`/audit`). The chat uses document-level scrolling with an in-flow composer
   (not sticky, so it never covers messages), refusal answers hide sources, the

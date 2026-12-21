@@ -186,6 +186,7 @@ export function AuditPage({ locale, strings, onLocaleChange }: AuditPageProps) {
                     type="button"
                     variant="default"
                     radius="xl"
+                    disabled={loading}
                     onClick={() => setHtml(strings.auditExampleHtml)}
                   >
                     {strings.auditInsertExample}
@@ -194,7 +195,13 @@ export function AuditPage({ locale, strings, onLocaleChange }: AuditPageProps) {
                     type="submit"
                     radius="xl"
                     disabled={!html.trim() || loading}
-                    leftSection={<IconShieldCheck size={16} aria-hidden="true" />}
+                    leftSection={
+                      loading ? (
+                        <span className="btn-spinner" aria-hidden="true" />
+                      ) : (
+                        <IconShieldCheck size={16} aria-hidden="true" />
+                      )
+                    }
                     className="btn-primary-glow"
                   >
                     {loading ? strings.auditRunning : strings.auditRun}
@@ -203,17 +210,44 @@ export function AuditPage({ locale, strings, onLocaleChange }: AuditPageProps) {
               </div>
             </form>
 
-            <section className="audit-results" aria-labelledby="audit-results-heading">
+            <section
+              className="audit-results"
+              aria-labelledby="audit-results-heading"
+              aria-busy={loading}
+            >
               <h2 id="audit-results-heading">{strings.auditResultsTitle}</h2>
 
               {error && <p className="message-error">{error}</p>}
 
               {loading && (
-                <div className="empty-state">
-                  <span className="empty-state-icon" aria-hidden="true">
-                    <IconSearch size={24} />
-                  </span>
-                  <p>{strings.auditRunning}</p>
+                <div className="audit-loading">
+                  <div className="empty-state audit-loading-card">
+                    <span className="empty-state-icon audit-pulse" aria-hidden="true">
+                      <IconSearch size={24} />
+                    </span>
+                    <p className="audit-loading-text">
+                      <span className="typing-dots" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                      {strings.auditRunning}
+                    </p>
+                    <p className="hint">{strings.auditLoadingHint}</p>
+                  </div>
+                  <div className="audit-skeleton" aria-hidden="true">
+                    <div className="skeleton-card">
+                      <div className="skeleton-line skeleton-badge" />
+                      <div className="skeleton-line skeleton-title" />
+                      <div className="skeleton-line" />
+                      <div className="skeleton-line skeleton-short" />
+                    </div>
+                    <div className="skeleton-card">
+                      <div className="skeleton-line skeleton-badge" />
+                      <div className="skeleton-line skeleton-title" />
+                      <div className="skeleton-line skeleton-short" />
+                    </div>
+                  </div>
                 </div>
               )}
 

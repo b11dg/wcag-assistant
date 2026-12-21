@@ -55,6 +55,27 @@ export function LandingPage({ locale, strings, onLocaleChange }: LandingPageProp
     document.title = `${strings.brandName} — ${strings.landingTitle}`
   }, [strings])
 
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+    if (typeof IntersectionObserver === 'undefined') {
+      elements.forEach((element) => element.classList.add('is-revealed'))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
+    )
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+
   const openExample = (question: string) => {
     navigate(`/chat?q=${encodeURIComponent(question)}`)
   }
@@ -173,10 +194,11 @@ export function LandingPage({ locale, strings, onLocaleChange }: LandingPageProp
 
         <section id="features" className="section" aria-labelledby="features-heading">
           <Container size="lg">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <h2 id="features-heading">{strings.landingFeaturesTitle}</h2>
               <p>{strings.landingFeaturesLead}</p>
             </div>
+            <div data-reveal>
             <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
               {strings.landingFeatures.map((feature, index) => {
                 const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length]
@@ -199,16 +221,17 @@ export function LandingPage({ locale, strings, onLocaleChange }: LandingPageProp
                 )
               })}
             </SimpleGrid>
+            </div>
           </Container>
         </section>
 
         <section id="how" className="section section-soft" aria-labelledby="how-heading">
           <Container size="lg">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <h2 id="how-heading">{strings.landingHowTitle}</h2>
               <p>{strings.landingHowLead}</p>
             </div>
-            <ol className="steps-list">
+            <ol className="steps-list" data-reveal>
               {strings.landingHowSteps.map((step, index) => (
                 <li key={step.title} className="step-card">
                   <span className="step-number" aria-hidden="true">
@@ -227,7 +250,7 @@ export function LandingPage({ locale, strings, onLocaleChange }: LandingPageProp
           aria-labelledby="audit-promo-heading"
         >
           <Container size="lg">
-            <div className="audit-promo">
+            <div className="audit-promo" data-reveal>
               <span className="audit-promo-icon" aria-hidden="true">
                 <IconCode size={26} />
               </span>
@@ -251,11 +274,11 @@ export function LandingPage({ locale, strings, onLocaleChange }: LandingPageProp
 
         <section id="examples" className="section" aria-labelledby="landing-examples-heading">
           <Container size="lg">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <h2 id="landing-examples-heading">{strings.landingExamplesTitle}</h2>
               <p>{strings.landingExamplesLead}</p>
             </div>
-            <Paper withBorder radius="xl" p="xl" shadow="sm" className="landing-examples-card">
+            <Paper withBorder radius="xl" p="xl" shadow="sm" className="landing-examples-card" data-reveal>
               <ExampleQuestions strings={strings} onSelect={openExample} heading={null} />
             </Paper>
           </Container>
@@ -263,7 +286,7 @@ export function LandingPage({ locale, strings, onLocaleChange }: LandingPageProp
 
         <section className="landing-cta" aria-labelledby="cta-heading">
           <Container size="lg">
-            <div className="cta-panel">
+            <div className="cta-panel" data-reveal>
               <div className="cta-copy">
                 <h2 id="cta-heading">{strings.landingCtaTitle}</h2>
                 <p>{strings.landingCtaBody}</p>
