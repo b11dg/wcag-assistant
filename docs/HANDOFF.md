@@ -32,7 +32,8 @@ This file is the starting point for a new session. Read it together with
   `/chat`. Playwright + axe e2e tests.
 - `evals/` — 42-question draft golden set, harness, bilingual `REPORT.md`,
   `ANALYSIS.md`, chunking ablations, CI baseline/gate.
-- `docs/` — `ACCESSIBILITY.md`, `demo.gif`, `langfuse-trace.svg`, this handoff.
+- `docs/` — `ACCESSIBILITY.md`, `OVERVIEW.md`, deploy runbooks, `assets/`
+  (screenshots, GIF demos, social preview), `langfuse-trace.svg`, this handoff.
 - `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `requirements.txt` — M9
   packaging (`requirements.txt` is a `uv export --all-extras` mirror; `uv.lock`
   is canonical).
@@ -174,6 +175,14 @@ Notes:
   retrieval is synchronous inside the async endpoint.
 - Default UI/API locale is Ukrainian (`ua`); the frontend no longer
   auto-detects the browser language on first visit.
+- Presentation package: README was rewritten as a reviewer-facing landing
+  (badges, live demo, screenshots, GIF demos, "try in 60 seconds", Mermaid
+  architecture, evals/tests table, limitations); added `docs/OVERVIEW.md`
+  (RU/EN one-pager) and `docs/assets/` (`landing.png`, `chat.png`, `audit.png`,
+  `demo-chat.gif`, `demo-audit.gif`, `social-preview.png`, `logo.svg`).
+  Updated `frontend/scripts/demo.mjs` to regenerate the two GIFs. GitHub repo
+  description/homepage/topics are set; social preview image still needs a manual
+  upload in GitHub Settings.
 - Motion: landing sections reveal on scroll (IntersectionObserver), hero
   preview floats gently, chat messages and audit cards fade in, the audit form
   shows typing dots + shimmer skeleton cards while waiting and a spinner in the

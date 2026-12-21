@@ -4,7 +4,7 @@ This document records what was tested and what is still missing. Automated
 tools catch only part of accessibility problems; a green axe run is not proof
 that the chat works with a screen reader.
 
-The demo GIF is [`docs/demo.gif`](demo.gif).
+Demo GIFs: [`docs/assets/demo-chat.gif`](assets/demo-chat.gif) and [`docs/assets/demo-audit.gif`](assets/demo-audit.gif).
 
 ## Implemented features
 
