@@ -59,6 +59,11 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = Field(default=20, gt=0)
     llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
 
+    # Static HTML audit (Phase 2).
+    audit_max_html_chars: int = Field(default=12000, gt=0)
+    audit_timeout_seconds: float = Field(default=20.0, gt=0.0)
+    audit_max_violations: int = Field(default=5, gt=0)
+
     # API.
     cors_origins: str = "http://localhost:5173"
     log_question_text: bool = False

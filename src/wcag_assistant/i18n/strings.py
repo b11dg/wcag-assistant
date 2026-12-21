@@ -87,6 +87,26 @@ API_MESSAGES: dict[str, dict[Locale, str]] = {
         Locale.UA: "Внутрішня помилка.",
         Locale.EN: "Internal error.",
     },
+    "invalid_html": {
+        Locale.RU: "Вставьте HTML-фрагмент для проверки.",
+        Locale.UA: "Вставте HTML-фрагмент для перевірки.",
+        Locale.EN: "Paste an HTML snippet to audit.",
+    },
+    "html_too_large": {
+        Locale.RU: "HTML-фрагмент слишком большой.",
+        Locale.UA: "HTML-фрагмент занадто великий.",
+        Locale.EN: "The HTML snippet is too large.",
+    },
+    "audit_failed": {
+        Locale.RU: "Не удалось проверить HTML. Попробуйте ещё раз.",
+        Locale.UA: "Не вдалося перевірити HTML. Спробуйте ще раз.",
+        Locale.EN: "Could not audit the HTML. Please try again.",
+    },
+    "audit_timeout": {
+        Locale.RU: "Проверка HTML заняла слишком много времени.",
+        Locale.UA: "Перевірка HTML зайняла занадто багато часу.",
+        Locale.EN: "The HTML audit timed out.",
+    },
     "llm_not_configured": {
         Locale.RU: "LLM не настроена: укажите LLM_MODEL и LLM_API_KEY.",
         Locale.UA: "LLM не налаштована: вкажіть LLM_MODEL і LLM_API_KEY.",

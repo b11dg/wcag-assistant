@@ -72,6 +72,31 @@ export interface UiStrings {
   generationStopped: string
   errorGeneric: string
   errorPrefix: (message: string) => string
+  landingNavAudit: string
+  auditPromoTitle: string
+  auditPromoBody: string
+  auditPromoButton: string
+  auditBadge: string
+  auditTitle: string
+  auditLead: string
+  auditHtmlLabel: string
+  auditHtmlHint: string
+  auditHtmlPlaceholder: string
+  auditRun: string
+  auditRunning: string
+  auditInsertExample: string
+  auditCharCount: (used: number, max: number) => string
+  auditResultsTitle: string
+  auditEmptyHint: string
+  auditCount: (count: number) => string
+  auditNoViolationsTitle: string
+  auditNoViolationsBody: string
+  auditImpactLabel: (impact: string) => string
+  auditSelectors: string
+  auditWhatWrong: string
+  auditHowFix: string
+  auditExampleHtml: string
+  auditErrorGeneric: string
   footerAttribution: string
   footerRepo: string
 }
@@ -188,6 +213,31 @@ const RU: UiStrings = {
   errorPrefix: (message) => `Ошибка: ${message}`,
   footerAttribution: 'Материалы основаны на стандарте',
   footerRepo: 'Репозиторий',
+  landingNavAudit: 'Аудит HTML',
+  auditPromoTitle: 'Проверьте свой HTML на доступность',
+  auditPromoBody: 'Вставьте фрагмент статического HTML — axe-core найдёт нарушения WCAG 2.2, а ассистент объяснит каждое со ссылками на первоисточники.',
+  auditPromoButton: 'Открыть аудит HTML',
+  auditBadge: 'HTML-аудит',
+  auditTitle: 'Аудит доступности HTML',
+  auditLead: 'Вставьте статический HTML-фрагмент. Мы отрендерим его в изолированном браузере, прогоним axe-core и объясним каждое нарушение со ссылками на WCAG 2.2.',
+  auditHtmlLabel: 'HTML-фрагмент',
+  auditHtmlHint: 'До 12 000 символов. Проверяется статический HTML: скрипты удаляются, сеть отключена.',
+  auditHtmlPlaceholder: '<section>\n  <img src="photo.jpg">\n  <button><svg></svg></button>\n</section>',
+  auditRun: 'Проверить HTML',
+  auditRunning: 'Проверяем…',
+  auditInsertExample: 'Вставить пример',
+  auditCharCount: (used, max) => `${used} из ${max} символов`,
+  auditResultsTitle: 'Результаты проверки',
+  auditEmptyHint: 'Вставьте HTML-фрагмент и нажмите «Проверить HTML».',
+  auditCount: (count) => `Найдено нарушений: ${count}`,
+  auditNoViolationsTitle: 'Нарушений не найдено',
+  auditNoViolationsBody: 'axe-core не нашёл проблем WCAG уровня A/AA в этом фрагменте. Это не заменяет ручную проверку доступности.',
+  auditImpactLabel: (impact) => ({ critical: 'Критично', serious: 'Серьёзно', moderate: 'Средне', minor: 'Незначительно' })[impact] ?? impact,
+  auditSelectors: 'Затронутые элементы',
+  auditWhatWrong: 'Что не так',
+  auditHowFix: 'Как исправить',
+  auditExampleHtml: '<section>\n  <h2>Контакты</h2>\n  <img src="map.png">\n  <p style="color:#a8b0bd; background:#ffffff">Мы работаем с 9 до 18.</p>\n  <button type="button"><svg width="20" height="20" aria-hidden="true"></svg></button>\n</section>',
+  auditErrorGeneric: 'Не удалось проверить HTML. Попробуйте ещё раз.',
 }
 
 const UA: UiStrings = {
@@ -296,6 +346,31 @@ const UA: UiStrings = {
   errorPrefix: (message) => `Помилка: ${message}`,
   footerAttribution: 'Матеріали основані на стандарті',
   footerRepo: 'Репозиторій',
+  landingNavAudit: 'Аудит HTML',
+  auditPromoTitle: 'Перевірте свій HTML на доступність',
+  auditPromoBody: 'Вставте фрагмент статичного HTML — axe-core знайде порушення WCAG 2.2, а помічник пояснить кожне з посиланнями на першоджерела.',
+  auditPromoButton: 'Відкрити аудит HTML',
+  auditBadge: 'HTML-аудит',
+  auditTitle: 'Аудит доступності HTML',
+  auditLead: 'Вставте статичний HTML-фрагмент. Ми відрендеримо його в ізольованому браузері, проженемо axe-core і пояснимо кожне порушення з посиланнями на WCAG 2.2.',
+  auditHtmlLabel: 'HTML-фрагмент',
+  auditHtmlHint: 'До 12 000 символів. Перевіряється статичний HTML: скрипти видаляються, мережа вимкнена.',
+  auditHtmlPlaceholder: '<section>\n  <img src="photo.jpg">\n  <button><svg></svg></button>\n</section>',
+  auditRun: 'Перевірити HTML',
+  auditRunning: 'Перевіряємо…',
+  auditInsertExample: 'Вставити приклад',
+  auditCharCount: (used, max) => `${used} з ${max} символів`,
+  auditResultsTitle: 'Результати перевірки',
+  auditEmptyHint: 'Вставте HTML-фрагмент і натисніть «Перевірити HTML».',
+  auditCount: (count) => `Знайдено порушень: ${count}`,
+  auditNoViolationsTitle: 'Порушень не знайдено',
+  auditNoViolationsBody: 'axe-core не знайшов проблем WCAG рівня A/AA у цьому фрагменті. Це не замінює ручну перевірку доступності.',
+  auditImpactLabel: (impact) => ({ critical: 'Критично', serious: 'Серйозно', moderate: 'Середньо', minor: 'Незначно' })[impact] ?? impact,
+  auditSelectors: 'Зачеплені елементи',
+  auditWhatWrong: 'Що не так',
+  auditHowFix: 'Як виправити',
+  auditExampleHtml: '<section>\n  <h2>Контакти</h2>\n  <img src="map.png">\n  <p style="color:#a8b0bd; background:#ffffff">Ми працюємо з 9 до 18.</p>\n  <button type="button"><svg width="20" height="20" aria-hidden="true"></svg></button>\n</section>',
+  auditErrorGeneric: 'Не вдалося перевірити HTML. Спробуйте ще раз.',
 }
 
 const EN: UiStrings = {
@@ -404,6 +479,31 @@ const EN: UiStrings = {
   errorPrefix: (message) => `Error: ${message}`,
   footerAttribution: 'Built on the',
   footerRepo: 'Repository',
+  landingNavAudit: 'HTML audit',
+  auditPromoTitle: 'Audit your HTML for accessibility',
+  auditPromoBody: 'Paste a static HTML snippet — axe-core finds WCAG 2.2 violations and the assistant explains each one with links to the primary sources.',
+  auditPromoButton: 'Open HTML audit',
+  auditBadge: 'HTML audit',
+  auditTitle: 'HTML accessibility audit',
+  auditLead: 'Paste a static HTML fragment. We render it in an isolated browser, run axe-core and explain every violation with links to WCAG 2.2.',
+  auditHtmlLabel: 'HTML snippet',
+  auditHtmlHint: 'Up to 12,000 characters. Static HTML only: scripts are stripped and network is disabled.',
+  auditHtmlPlaceholder: '<section>\n  <img src="photo.jpg">\n  <button><svg></svg></button>\n</section>',
+  auditRun: 'Audit HTML',
+  auditRunning: 'Auditing…',
+  auditInsertExample: 'Insert example',
+  auditCharCount: (used, max) => `${used} of ${max} characters`,
+  auditResultsTitle: 'Audit results',
+  auditEmptyHint: 'Paste an HTML snippet and press “Audit HTML”.',
+  auditCount: (count) => `Violations found: ${count}`,
+  auditNoViolationsTitle: 'No violations found',
+  auditNoViolationsBody: 'axe-core found no WCAG A/AA issues in this snippet. This does not replace a manual accessibility review.',
+  auditImpactLabel: (impact) => ({ critical: 'Critical', serious: 'Serious', moderate: 'Moderate', minor: 'Minor' })[impact] ?? impact,
+  auditSelectors: 'Affected elements',
+  auditWhatWrong: 'What is wrong',
+  auditHowFix: 'How to fix it',
+  auditExampleHtml: '<section>\n  <h2>Contact us</h2>\n  <img src="map.png">\n  <p style="color:#a8b0bd; background:#ffffff">We work from 9 to 6.</p>\n  <button type="button"><svg width="20" height="20" aria-hidden="true"></svg></button>\n</section>',
+  auditErrorGeneric: 'Could not audit the HTML. Please try again.',
 }
 
 const DICTIONARIES: Record<Locale, UiStrings> = { ru: RU, ua: UA, en: EN }

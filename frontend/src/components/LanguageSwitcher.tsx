@@ -13,7 +13,7 @@ export function LanguageSwitcher({ locale, label, onChange }: LanguageSwitcherPr
     <div className="language-switcher">
       <NativeSelect
         id="interface-language"
-        label={label}
+        aria-label={label}
         value={locale}
         data={LANGUAGE_OPTIONS}
         size="sm"

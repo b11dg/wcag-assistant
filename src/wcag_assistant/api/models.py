@@ -13,6 +13,12 @@ class ChatRequest(BaseModel):
     question: str = Field(description="User question; the answer follows its language.")
 
 
+class AuditRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    html: str = Field(description="Static HTML fragment to audit.")
+
+
 class ErrorBody(BaseModel):
     code: str
     message: str

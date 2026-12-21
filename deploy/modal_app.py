@@ -28,7 +28,7 @@ def _build_asgi():
     image=image,
     secrets=[secret],
     cpu=1.0,
-    memory=2048,
+    memory=3072,
     min_containers=0,
     max_containers=1,
     scaledown_window=300,

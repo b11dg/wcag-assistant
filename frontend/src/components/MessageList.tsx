@@ -10,7 +10,6 @@ interface MessageListProps {
 }
 
 export function MessageList({ messages, strings }: MessageListProps) {
-  const endRef = useRef<HTMLDivElement>(null)
   const stickToBottom = useRef(true)
   const previousCount = useRef(messages.length)
 
@@ -27,10 +26,9 @@ export function MessageList({ messages, strings }: MessageListProps) {
     const grew = messages.length > previousCount.current
     const streaming = messages.some((message) => message.status === 'streaming')
     if ((grew || streaming) && stickToBottom.current) {
-      const target = endRef.current
-      if (target && typeof target.scrollIntoView === 'function') {
-        target.scrollIntoView({ block: 'end', behavior: 'auto' })
-      }
+      const doc = document.documentElement
+      doc.scrollTop = doc.scrollHeight
+      document.body.scrollTop = doc.scrollHeight
     }
     previousCount.current = messages.length
   }, [messages])
@@ -60,7 +58,6 @@ export function MessageList({ messages, strings }: MessageListProps) {
             <Message key={message.id} message={message} strings={strings} />
           ))
         )}
-        <div ref={endRef} className="messages-end" aria-hidden="true" />
       </div>
     </section>
   )

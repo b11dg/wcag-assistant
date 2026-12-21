@@ -53,7 +53,7 @@ export function Message({ message, strings }: MessageProps) {
           <p className="message-stopped">{strings.generationStopped}</p>
         )}
 
-        {message.status !== 'streaming' && message.sources.length > 0 && (
+        {message.status === 'done' && message.sources.length > 0 && (
           <SourceList sources={message.sources} messageId={message.id} strings={strings} />
         )}
       </div>

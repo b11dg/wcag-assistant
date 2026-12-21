@@ -129,7 +129,11 @@ describe('App', () => {
       sources: [],
       refused: true,
     }
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse(sseBody(refusal))))
+    const body = [
+      `event: retrieval\ndata: ${JSON.stringify({ type: 'retrieval', sources: [SOURCE] })}\n\n`,
+      `event: final\ndata: ${JSON.stringify(refusal)}\n\n`,
+    ].join('')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(sseResponse(body)))
     const user = userEvent.setup()
     renderApp()
 
@@ -141,12 +145,57 @@ describe('App', () => {
         'The assistant could not find the answer in the available sources.',
       ),
     )
+    expect(screen.queryByText('Sources')).not.toBeInTheDocument()
   })
 
   it('prefills the question from the landing example link', () => {
     renderApp(`/chat?q=${encodeURIComponent('How large must touch targets be?')}`)
 
     expect(screen.getByLabelText('Your question')).toHaveValue('How large must touch targets be?')
+  })
+
+  it('renders audit results with cited explanation and no axe violations', async () => {
+    const report = {
+      language: 'en',
+      latency_ms: 12,
+      violations: [
+        {
+          rule_id: 'image-alt',
+          impact: 'critical',
+          help: 'Images must have alternate text',
+          description: 'Ensure img elements have alternate text',
+          sc_ids: ['1.1.1'],
+          nodes: [{ target: 'img', html: '<img src="x">', failure_summary: 'Fix any of the following' }],
+          explanation: 'Images need alt text [1].',
+          fix: 'Add an alt attribute [1].',
+          sources: [SOURCE],
+          refused: false,
+          error: null,
+        },
+      ],
+    }
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify(report), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }),
+      ),
+    )
+    const user = userEvent.setup()
+    const { container } = renderApp('/audit')
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'HTML accessibility audit' }),
+    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Insert example' }))
+    await user.click(screen.getByRole('button', { name: 'Audit HTML' }))
+    await screen.findByText('Images must have alternate text')
+    expect(screen.getByText('What is wrong')).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: /Source 1: 1\.1\.1/ }).length).toBeGreaterThan(0)
+
+    expect((await axe(container)).violations).toEqual([])
   })
 
   it('has no axe violations in the initial state', async () => {

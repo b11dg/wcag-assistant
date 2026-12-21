@@ -192,6 +192,7 @@ async def test_invalid_citation_retries_then_refuses() -> None:
     assert llm.complete_calls == 1
     assert final.refused is True
     assert final.text == REFUSAL_MESSAGES[Locale.EN]
+    assert final.sources == []
 
 
 async def test_retry_with_valid_citation_succeeds() -> None:
@@ -270,6 +271,17 @@ async def test_prompt_leak_is_refused_even_with_citations() -> None:
 
     assert final.refused is True
     assert final.text == REFUSAL_MESSAGES[Locale.EN]
+    assert final.sources == []
+
+
+async def test_model_refusal_returns_no_sources() -> None:
+    retriever = FakeRetriever([_retrieved()])
+    llm = FakeLLM(stream_text=REFUSAL_MESSAGES[Locale.EN])
+
+    _, final = await _collect("What is alt text?", retriever, llm, _settings())
+
+    assert final.refused is True
+    assert final.sources == []
 
 
 async def test_unconfigured_llm_returns_clear_error_event() -> None:

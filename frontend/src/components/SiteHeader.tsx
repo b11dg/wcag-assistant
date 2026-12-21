@@ -24,6 +24,7 @@ export function SiteHeader({ locale, strings, onLocaleChange, variant }: SiteHea
             <a href="#features">{strings.landingNavFeatures}</a>
             <a href="#how">{strings.landingNavHow}</a>
             <a href="#examples">{strings.landingNavExamples}</a>
+            <Link to="/audit">{strings.landingNavAudit}</Link>
           </nav>
         )}
 

@@ -97,6 +97,43 @@ test('skip link, language switcher and reflow work', async ({ page }) => {
   expect(zoomOverflow).toBe(false)
 })
 
+test('audit page runs an HTML check and has no axe violations', async ({ page }) => {
+  const report = {
+    language: 'en',
+    latency_ms: 12,
+    violations: [
+      {
+        rule_id: 'image-alt',
+        impact: 'critical',
+        help: 'Images must have alternate text',
+        description: 'Ensure img elements have alternate text',
+        sc_ids: ['1.1.1'],
+        nodes: [{ target: 'img', html: '<img src="x">', failure_summary: '' }],
+        explanation: 'Images need alt text [1].',
+        fix: 'Add an alt attribute [1].',
+        sources: [SOURCE],
+        refused: false,
+        error: null,
+      },
+    ],
+  }
+  await page.route('**/api/audit', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(report) }),
+  )
+  await page.goto('/audit')
+
+  const initial = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+  expect(initial.violations).toEqual([])
+
+  await page.getByRole('button', { name: 'Insert example' }).click()
+  await page.getByRole('button', { name: 'Audit HTML' }).click()
+  await expect(page.getByText('Images must have alternate text')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Source 1: 1\.1\.1/ }).first()).toBeVisible()
+
+  const after = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+  expect(after.violations).toEqual([])
+})
+
 test('does not add blank space below the footer after several messages', async ({ page }) => {
   await page.goto('/chat')
 

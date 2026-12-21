@@ -26,14 +26,16 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
 - Ответы по критериям успеха WCAG 2.2 и документам Understanding.
 - Гибридный поиск (векторы + BM25), слияние RRF и реранкинг.
 - Цитаты, проверяемые кодом по найденным фрагментам.
-- Потоковый API (SSE) и доступный веб-интерфейс.
+- Потоковый API (SSE) и доступный веб-интерфейс: лендинг, чат и аудит HTML.
+- Аудит статического HTML: axe-core в изолированном офлайн-браузере + объяснения
+  со ссылками на WCAG 2.2 (React-компоненты пока не поддерживаются).
 - Только по теме WCAG: произвольные запросы и попытки prompt injection отклоняются;
   жёсткие лимиты входа/выхода и rate limit.
 
 ## Стек
 
-Python 3.12, pydantic v2, FastAPI, LanceDB, fastembed, Flashrank, React +
-TypeScript + Vite. Тяжёлые ML-зависимости вынесены в опциональные extras
+Python 3.12, pydantic v2, FastAPI, LanceDB, fastembed, Flashrank, Playwright +
+axe-core, LangGraph, React + TypeScript + Vite + Mantine. Тяжёлые ML-зависимости вынесены в опциональные extras
 (`llm`, `retrieval`).
 
 ## Быстрый старт
@@ -191,14 +193,16 @@ remains.**
 - Answers based on WCAG 2.2 success criteria and Understanding documents.
 - Hybrid retrieval (vectors + BM25), RRF fusion and reranking.
 - Code-validated citations against retrieved chunks.
-- Streaming API (SSE) and an accessible web UI.
+- Streaming API (SSE) and an accessible web UI: landing, chat and HTML audit.
+- Static HTML audit: axe-core in an offline headless browser plus grounded
+  explanations (React components are not supported yet).
 - WCAG-only scope: arbitrary requests and prompt-injection attempts are refused;
   strict input/output limits and rate limiting.
 
 ## Stack
 
-Python 3.12, pydantic v2, FastAPI, LanceDB, fastembed, Flashrank, React +
-TypeScript + Vite. Heavy ML dependencies live in optional extras (`llm`,
+Python 3.12, pydantic v2, FastAPI, LanceDB, fastembed, Flashrank, Playwright +
+axe-core, LangGraph, React + TypeScript + Vite + Mantine. Heavy ML dependencies live in optional extras (`llm`,
 `retrieval`).
 
 ## Quick start

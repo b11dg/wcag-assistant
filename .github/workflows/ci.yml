@@ -43,6 +43,9 @@ jobs:
       - name: Retrieval gate
         run: uv run python -m evals.gate
 
+      - name: Install audit browser
+        run: uv run playwright install --with-deps chromium
+
       - name: Test
         run: uv run pytest
 

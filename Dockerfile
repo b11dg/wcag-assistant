@@ -9,7 +9,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # --- Stage 2: install Python deps, build the index, warm model caches ------
-FROM python:3.12-slim AS python-builder
+FROM python:3.12-slim-bookworm AS python-builder
 COPY --from=ghcr.io/astral-sh/uv:0.12.19 /uv /uvx /bin/
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -38,14 +38,15 @@ RUN /app/.venv/bin/python -c "from flashrank import Ranker; from wcag_assistant.
     && test -n "$(ls -A /app/models/flashrank)"
 
 # --- Stage 3: minimal runtime ----------------------------------------------
-FROM python:3.12-slim AS runtime
+FROM python:3.12-slim-bookworm AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:${PATH}" \
     PORT=8000 \
     FASTEMBED_CACHE_PATH=/app/models/fastembed \
-    FLASHRANK_CACHE_DIR=/app/models/flashrank
+    FLASHRANK_CACHE_DIR=/app/models/flashrank \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
 RUN groupadd --system app && useradd --system --gid app --home /app app
 
@@ -60,6 +61,38 @@ COPY --from=python-builder --chown=app:app /app/data /app/data
 COPY --from=python-builder --chown=app:app /app/models /app/models
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 COPY pyproject.toml README.md LICENSE ./
+
+# Static HTML audit renders snippets in headless Chromium offline. Install the
+# browser and its system libraries at build time; runtime has no network.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        fonts-liberation \
+        libasound2 \
+        libatk-bridge2.0-0 \
+        libatk1.0-0 \
+        libcairo2 \
+        libcups2 \
+        libdbus-1-3 \
+        libdrm2 \
+        libgbm1 \
+        libglib2.0-0 \
+        libnspr4 \
+        libnss3 \
+        libpango-1.0-0 \
+        libpangocairo-1.0-0 \
+        libx11-6 \
+        libx11-xcb1 \
+        libxcb1 \
+        libxcomposite1 \
+        libxdamage1 \
+        libxext6 \
+        libxfixes3 \
+        libxkbcommon0 \
+        libxrandr2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && /app/.venv/bin/playwright install chromium \
+    && chmod -R a+rX /ms-playwright
 
 USER app
 EXPOSE 8000

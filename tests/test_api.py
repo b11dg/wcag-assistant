@@ -104,6 +104,7 @@ async def test_serves_built_frontend_and_keeps_json_404(tmp_path) -> None:
     async with _client(app) as client:
         root = await client.get("/")
         chat = await client.get("/chat")
+        audit = await client.get("/audit")
         missing = await client.get("/nope")
 
     assert root.status_code == 200
@@ -111,6 +112,8 @@ async def test_serves_built_frontend_and_keeps_json_404(tmp_path) -> None:
     assert "WCAG" in root.text
     assert chat.status_code == 200
     assert "WCAG" in chat.text
+    assert audit.status_code == 200
+    assert "WCAG" in audit.text
     assert missing.status_code == 404
     assert missing.json()["code"] == "not_found"
 

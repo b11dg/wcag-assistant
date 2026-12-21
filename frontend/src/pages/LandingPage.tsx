@@ -222,6 +222,33 @@ export function LandingPage({ locale, strings, onLocaleChange }: LandingPageProp
           </Container>
         </section>
 
+        <section
+          className="section audit-promo-section"
+          aria-labelledby="audit-promo-heading"
+        >
+          <Container size="lg">
+            <div className="audit-promo">
+              <span className="audit-promo-icon" aria-hidden="true">
+                <IconCode size={26} />
+              </span>
+              <div className="audit-promo-copy">
+                <h2 id="audit-promo-heading">{strings.auditPromoTitle}</h2>
+                <p>{strings.auditPromoBody}</p>
+              </div>
+              <Button
+                component={Link}
+                to="/audit"
+                size="lg"
+                radius="xl"
+                variant="default"
+                rightSection={<IconArrowRight size={18} aria-hidden="true" />}
+              >
+                {strings.auditPromoButton}
+              </Button>
+            </div>
+          </Container>
+        </section>
+
         <section id="examples" className="section" aria-labelledby="landing-examples-heading">
           <Container size="lg">
             <div className="section-head">

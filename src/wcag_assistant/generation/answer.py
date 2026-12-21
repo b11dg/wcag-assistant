@@ -210,7 +210,7 @@ async def _generate_events(
         log_event("prompt_leak_blocked")
         yield FinalEvent(
             text=refusal(language),
-            sources=sources,
+            sources=[],
             refused=True,
             language=language,
             usage=usage,
@@ -231,7 +231,7 @@ async def _generate_events(
         if not validation.is_valid or looks_like_prompt_leak(validation.text):
             yield FinalEvent(
                 text=refusal(language),
-                sources=sources,
+                sources=[],
                 refused=True,
                 language=language,
                 usage=usage,
@@ -239,10 +239,11 @@ async def _generate_events(
             )
             return
 
+    refused = validation.is_refusal
     yield FinalEvent(
         text=validation.text,
-        sources=sources,
-        refused=validation.is_refusal,
+        sources=[] if refused else sources,
+        refused=refused,
         language=language,
         usage=usage,
         latency_ms=_latency_ms(started),

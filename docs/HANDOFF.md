@@ -138,9 +138,10 @@ Notes:
 
 ## Status and verification
 
-- Python: **133 tests** pass; ruff/format clean.
-- Frontend: **19 Vitest/jest-axe** tests, **4 Playwright + axe** tests; lint and
-  build pass. The UI was redesigned (light Mantine theme, landing `/` + chat
+- Python: **141 tests** pass; ruff/format clean.
+- Frontend: **20 Vitest/jest-axe** tests, **5 Playwright + axe** tests; lint and
+  build pass. Playwright 1.52 + Chromium is installed for Python audit tests
+  (pinned for macOS 12 compatibility); Docker/CI install Chromium as well. The UI was redesigned (light Mantine theme, landing `/` + chat
   `/chat`, full-page scrolling with sticky composer); FastAPI serves `/chat` for
   deep links.
 - Docker: image built and smoke-tested locally with the legacy builder (no buildx
@@ -171,10 +172,21 @@ Notes:
   promising but not adopted until labels are verified.
 - Rate limit is in-memory per process; body limit checks `Content-Length`;
   retrieval is synchronous inside the async endpoint.
-- Frontend now has a landing page (`/`) and a separate chat page (`/chat`) with
-  document-level scrolling and a sticky composer. The theme is light-only (dark
-  mode was intentionally removed). Manual keyboard/VoiceOver passes remain
-  pending (see `docs/ACCESSIBILITY.md`).
+- Frontend now has a landing page (`/`), chat (`/chat`) and HTML audit
+  (`/audit`). The chat uses document-level scrolling with an in-flow composer
+  (not sticky, so it never covers messages), refusal answers hide sources, the
+  language switcher is an iconless select with an accessible name, and all
+  clickable elements show a pointer cursor. Theme is light-only (dark mode was
+  intentionally removed). Manual keyboard/VoiceOver passes remain pending.
+- HTML audit v1 is implemented: `POST /api/audit`, LangGraph nodes
+  (`parse_input → run_axe → retrieve_criteria → explain_and_fix →
+  validate_citations`), offline Chromium + axe-core, grounded JSON explanations
+  with citation validation. React/TSX input is not supported yet; the 10–15
+  snippet audit eval set from the phase-2 plan is still to be added.
+- Dialog/chat retrieval still uses hybrid config C/D in production even though
+  eval config A (vector-only) scored best; query translation is still not wired
+  into the serving path. This is why a literal `alt=""` question can retrieve
+  unrelated chunks and end in a refusal.
 - M8 added a span schematic, not a real Langfuse screenshot.
 - M9 deploy is **done on Modal** (free credits, scale-to-zero): health, SPA,
   `/api/sc/2.5.8`, RU/UA chat and an off-topic refusal were verified on

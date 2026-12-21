@@ -11,12 +11,15 @@ The demo GIF is [`docs/demo.gif`](demo.gif).
 - Light-only design system built on Mantine 9 (ready-made accessible
   components, focus rings, inputs, buttons, badges) with Manrope/Inter variable
   fonts and Tabler icons. The previous automatic dark theme was removed.
-- Two routes: landing at `/` (hero, features, how it works, examples, CTA) and
-  the chat at `/chat` (deep links are served by FastAPI; examples navigate to
-  `/chat?q=...` with the question pre-filled).
+- Three routes: landing at `/` (hero, features, how it works, HTML-audit promo,
+  examples, CTA), chat at `/chat` and HTML audit at `/audit` (deep links are
+  served by FastAPI; examples navigate to `/chat?q=...` with the question
+  pre-filled).
 - Chat uses document-level scrolling instead of a fixed inner scroll box; the
-  composer is sticky at the bottom, messages grow naturally and auto-scroll only
-  while the user is near the bottom.
+  composer sits in normal flow after the messages (no overlay) and the page
+  auto-scrolls only while the user is near the bottom. Refusal answers show no
+  source list; all links/buttons/selects use a pointer cursor and the header
+  language switcher is a compact select with an accessible name.
 - Landmarks: `header`, `main`, `footer`; one `h1` per page; headings in order.
 - Skip link to `#main`.
 - Interface language switcher (RU/UA/EN); `<html lang>` uses BCP-47 (`ru`,
@@ -64,6 +67,8 @@ npm run test:e2e
 Covered against a stub SSE API:
 - landing page has no axe violations and an example button opens
   `/chat?q=...` with the question pre-filled;
+- HTML audit page runs a mocked audit, renders a cited violation and passes axe
+  before and after;
 - the full send → sources → answer flow on `/chat` with axe checks before and
   after;
 - skip link is the first tab stop;

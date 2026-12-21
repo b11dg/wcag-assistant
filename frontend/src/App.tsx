@@ -2,6 +2,7 @@ import { MantineProvider } from '@mantine/core'
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { getStrings, htmlLang, initialLocale, persistLocale } from './i18n/strings'
+import { AuditPage } from './pages/AuditPage'
 import { ChatPage } from './pages/ChatPage'
 import { LandingPage } from './pages/LandingPage'
 import { theme } from './theme'
@@ -41,6 +42,10 @@ function App() {
         <Route
           path="/chat"
           element={<ChatPage locale={locale} strings={strings} onLocaleChange={setLocale} />}
+        />
+        <Route
+          path="/audit"
+          element={<AuditPage locale={locale} strings={strings} onLocaleChange={setLocale} />}
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

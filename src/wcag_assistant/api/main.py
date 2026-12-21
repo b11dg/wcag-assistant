@@ -20,11 +20,14 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from wcag_assistant.api.limits import InMemoryRateLimiter
 from wcag_assistant.api.models import (
+    AuditRequest,
     ChatRequest,
     ErrorBody,
     HealthResponse,
     SuccessCriterionResponse,
 )
+from wcag_assistant.audit.graph import build_audit_graph, run_audit
+from wcag_assistant.audit.models import AuditReport
 from wcag_assistant.config import Settings, get_settings
 from wcag_assistant.generation.answer import stream_answer
 from wcag_assistant.generation.llm import AsyncLLMClient
@@ -46,6 +49,8 @@ class ChatState:
     llm: Any | None = None
     tracer: Tracer = field(default_factory=NullTracer)
     startup_error: str | None = None
+    audit_graph: Any | None = None
+    axe_runner: Any | None = None
 
 
 def corpus_snapshot() -> str:
@@ -79,6 +84,7 @@ def create_app(
     llm: Any | None = None,
     limiter: InMemoryRateLimiter | None = None,
     tracer: Tracer | None = None,
+    axe_runner: Any | None = None,
 ) -> FastAPI:
     """Build the API; tests inject a stub retriever and LLM."""
     settings = settings or get_settings()
@@ -88,6 +94,7 @@ def create_app(
         pipeline=pipeline,
         llm=llm,
         tracer=tracer or build_tracer(settings),
+        axe_runner=axe_runner,
     )
 
     @asynccontextmanager
@@ -120,7 +127,7 @@ def create_app(
         request.state.request_id = request_id
         started = time.perf_counter()
 
-        if request.method == "POST" and request.url.path == "/api/chat":
+        if request.method == "POST" and request.url.path in {"/api/chat", "/api/audit"}:
             content_length = request.headers.get("content-length")
             if content_length is not None:
                 try:
@@ -233,6 +240,77 @@ def create_app(
             headers=SSE_HEADERS,
         )
 
+    @app.post("/api/audit", response_model=AuditReport)
+    async def audit(request: Request, payload: AuditRequest):
+        pipeline = state.pipeline
+        llm = state.llm
+        if pipeline is None or llm is None:
+            return _error(
+                503,
+                "index_unavailable",
+                api_message("index_unavailable", settings.default_locale),
+                request_id=getattr(request.state, "request_id", None),
+            )
+        if not settings.llm_model or not settings.llm_api_key.get_secret_value():
+            return _error(
+                503,
+                "llm_not_configured",
+                api_message("llm_not_configured", settings.default_locale),
+                request_id=getattr(request.state, "request_id", None),
+            )
+
+        html = payload.html
+        if not html.strip():
+            return _error(
+                422,
+                "invalid_html",
+                api_message("invalid_html", settings.default_locale),
+                request_id=getattr(request.state, "request_id", None),
+            )
+        if len(html) > settings.audit_max_html_chars:
+            return _error(
+                413,
+                "html_too_large",
+                api_message("html_too_large", settings.default_locale),
+                request_id=getattr(request.state, "request_id", None),
+            )
+
+        if state.audit_graph is None:
+            state.audit_graph = build_audit_graph(
+                retriever=pipeline,
+                llm=llm,
+                settings=settings,
+                axe_runner=state.axe_runner,
+                tracer=state.tracer,
+            )
+
+        request_id = getattr(request.state, "request_id", None)
+        try:
+            report = await run_audit(state.audit_graph, html)
+        except TimeoutError:
+            log_event("audit_timeout", request_id=request_id)
+            return _error(
+                504,
+                "audit_timeout",
+                api_message("audit_timeout", settings.default_locale),
+                request_id=request_id,
+            )
+        except Exception as exc:
+            log_event("audit_error", request_id=request_id, error=type(exc).__name__)
+            return _error(
+                500,
+                "audit_failed",
+                api_message("audit_failed", settings.default_locale),
+                request_id=request_id,
+            )
+        log_event(
+            "audit_complete",
+            request_id=request_id,
+            violations=len(report.violations),
+            latency_ms=report.latency_ms,
+        )
+        return report
+
     @app.get("/api/health", response_model=HealthResponse)
     async def health() -> HealthResponse:
         index_loaded = state.pipeline is not None
@@ -333,9 +411,11 @@ def _mount_frontend(app: FastAPI, directory: str) -> None:
     if not index.is_file():
         return
 
-    @app.get("/chat", include_in_schema=False)
-    async def spa_chat() -> FileResponse:
+    def spa_page() -> FileResponse:
         return FileResponse(index)
+
+    for route in ("/chat", "/audit"):
+        app.add_api_route(route, spa_page, methods=["GET"], include_in_schema=False)
 
     app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
 
