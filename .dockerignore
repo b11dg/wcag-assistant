@@ -15,8 +15,7 @@ __pycache__/
 
 # Generated corpus/index (rebuilt inside the image)
 data/index/
-data/processed/*
-!data/processed/.gitkeep
+data/processed/
 
 # Frontend build artifacts (rebuilt in the frontend stage)
 frontend/node_modules/

@@ -16,8 +16,7 @@ dist/
 
 # Project artifacts
 data/index/
-data/processed/*
-!data/processed/.gitkeep
+data/processed/
 
 # Frontend
 node_modules/
