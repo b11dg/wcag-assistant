@@ -19,7 +19,7 @@ WCAG 2.2 на **русском**, **украинском (UA)** или **анг�
   используется стандартный BCP-47-тег `uk`.
 - Язык ответа определяется языком вопроса.
 - Набор локалей задаётся через `SUPPORTED_LOCALES`, локаль по умолчанию — через
-  `DEFAULT_LOCALE`.
+  `DEFAULT_LOCALE` (defaults to `ua`, Ukrainian).
 
 ## Что умеет (объём v1)
 
@@ -186,7 +186,7 @@ remains.**
   attribute uses the standard BCP-47 tag `uk`.
 - The answer language follows the question language.
 - Supported locales are configured via `SUPPORTED_LOCALES`, the default via
-  `DEFAULT_LOCALE`.
+  `DEFAULT_LOCALE` (defaults to `ua`, Ukrainian).
 
 ## Scope (v1)
 

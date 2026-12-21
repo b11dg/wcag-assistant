@@ -517,13 +517,10 @@ export function htmlLang(locale: Locale): string {
 }
 
 export function initialLocale(): Locale {
-  if (typeof window === 'undefined') return 'en'
+  if (typeof window === 'undefined') return 'ua'
   const stored = window.localStorage.getItem('wcag-assistant-locale')
   if (stored === 'ru' || stored === 'ua' || stored === 'en') return stored
-  const browser = window.navigator.language.toLowerCase()
-  if (browser.startsWith('uk')) return 'ua'
-  if (browser.startsWith('ru')) return 'ru'
-  return 'en'
+  return 'ua'
 }
 
 export function persistLocale(locale: Locale): void {

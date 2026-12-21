@@ -130,7 +130,7 @@ async def test_empty_question_is_refused_without_calling_anything() -> None:
 
     assert len(events) == 1
     assert final.refused is True
-    assert final.text == EMPTY_QUESTION_MESSAGES[Locale.RU]
+    assert final.text == EMPTY_QUESTION_MESSAGES[Locale.UA]
     assert retriever.calls == []
     assert llm.complete_calls == 0
     assert llm.stream_calls == 0

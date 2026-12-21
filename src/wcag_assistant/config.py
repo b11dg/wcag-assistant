@@ -42,7 +42,7 @@ class Settings(BaseSettings):
 
     # Localization.
     supported_locales: str = "ru,ua,en"
-    default_locale: Locale = Locale.RU
+    default_locale: Locale = Locale.UA
 
     # Retrieval.
     enable_query_translation: bool = True

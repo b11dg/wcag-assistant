@@ -27,7 +27,12 @@ _REMOVE_TAGS = ("script", "iframe", "object", "embed", "base", "meta", "link")
 
 
 def sanitize_html(html: str) -> str:
-    """Strip executable markup and wrap the fragment into a complete document."""
+    """Strip executable markup; wrap plain fragments into a complete document.
+
+    A full document (one that mentions doctype/html/head/body) is left without
+    an injected ``lang`` or ``<title>`` so axe can report missing ones.
+    """
+    full_document = bool(re.search(r"<\s*(?:!doctype|html|head|body)\b", html, re.I))
     soup = BeautifulSoup(html, "lxml")
 
     for tag in soup(_REMOVE_TAGS):
@@ -47,19 +52,52 @@ def sanitize_html(html: str) -> str:
             if name.startswith("on") or name == "srcdoc" or unsafe_url:
                 del element.attrs[attr]
 
-    if soup.html is None:  # pragma: no cover - lxml always creates html for fragments
-        soup = BeautifulSoup(
-            f'<html lang="en"><head><title>Audit</title></head><body>{html}</body></html>', "lxml"
-        )
-    if not soup.html.get("lang"):
-        soup.html["lang"] = "en"
-    if soup.head is None:
-        soup.html.insert(0, soup.new_tag("head"))
-    if soup.title is None:
-        title = soup.new_tag("title")
-        title.string = "WCAG audit"
-        soup.head.append(title)
+    if not full_document:
+        if soup.html is None:  # pragma: no cover - lxml always creates html for fragments
+            soup = BeautifulSoup(
+                f'<html lang="en"><head><title>Audit</title></head><body>{html}</body></html>',
+                "lxml",
+            )
+        if not soup.html.get("lang"):
+            soup.html["lang"] = "en"
+        if soup.head is None:
+            soup.html.insert(0, soup.new_tag("head"))
+        if soup.title is None:
+            title = soup.new_tag("title")
+            title.string = "WCAG audit"
+            soup.head.append(title)
     return str(soup)
+
+
+def custom_violations(document: str, *, max_nodes: int = 5) -> list[AxeViolation]:
+    """Static checks for patterns axe-core does not report as WCAG failures."""
+    soup = BeautifulSoup(document, "lxml")
+    violations: list[AxeViolation] = []
+
+    bare_anchors = [anchor for anchor in soup.find_all("a") if not anchor.get("href")]
+    if bare_anchors:
+        nodes = [
+            AxeNode(
+                target="a:not([href])",
+                html=str(anchor)[:500],
+                failure_summary="Anchor has no href and is not keyboard-focusable.",
+            )
+            for anchor in bare_anchors[:max_nodes]
+        ]
+        violations.append(
+            AxeViolation(
+                rule_id="anchor-without-href",
+                impact="moderate",
+                help="Anchor elements should have an href",
+                description=(
+                    "An <a> without href has no link role and cannot receive keyboard focus. "
+                    "Use <a href> for navigation, <button> for actions, or remove the element."
+                ),
+                sc_ids=["4.1.2"],
+                nodes=nodes,
+            )
+        )
+    return violations
 
 
 def sc_ids_from_tags(tags: list[str]) -> list[str]:
@@ -150,6 +188,7 @@ async def run_axe(
                     nodes=nodes,
                 )
             )
+        violations.extend(custom_violations(document, max_nodes=max_nodes))
         violations.sort(key=lambda item: (_IMPACT_ORDER.get(item.impact, 9), item.rule_id))
         return violations[:max_violations]
 

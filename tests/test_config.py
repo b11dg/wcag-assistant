@@ -17,7 +17,7 @@ def test_defaults() -> None:
     settings = Settings(_env_file=None)
 
     assert settings.locales == (Locale.RU, Locale.UA, Locale.EN)
-    assert settings.default_locale is Locale.RU
+    assert settings.default_locale is Locale.UA
     assert settings.embed_model == "intfloat/multilingual-e5-small"
     assert settings.enable_query_translation is True
     assert settings.retrieve_k == 20

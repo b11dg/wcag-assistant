@@ -29,6 +29,12 @@ def test_sanitize_html_removes_executable_markup_and_wraps_fragment() -> None:
     assert 'lang="en"' in lowered
 
 
+def test_sanitize_html_keeps_full_document_without_lang_and_title() -> None:
+    cleaned = sanitize_html("<html><body><a>Placeholder</a></body></html>")
+    assert "lang=" not in cleaned
+    assert "<title" not in cleaned.lower()
+
+
 def test_sc_ids_from_tags_maps_axe_wcag_tags() -> None:
     assert sc_ids_from_tags(["wcag2a", "wcag2aa", "wcag111", "wcag143"]) == ["1.1.1", "1.4.3"]
     assert sc_ids_from_tags(["wcag2411", "wcag412", "best-practice"]) == ["2.4.11", "4.1.2"]
@@ -40,6 +46,17 @@ async def test_run_axe_finds_missing_alt_in_offline_browser() -> None:
     assert image_alt
     assert "1.1.1" in image_alt[0].sc_ids
     assert image_alt[0].nodes[0].target
+
+
+async def test_run_axe_flags_missing_lang_title_and_bare_anchor() -> None:
+    violations = await run_axe("<html><body><a>Placeholder</a></body></html>", timeout_seconds=30)
+    rules = {item.rule_id: item for item in violations}
+    assert "html-has-lang" in rules
+    assert rules["html-has-lang"].sc_ids == ["3.1.1"]
+    assert "document-title" in rules
+    assert rules["document-title"].sc_ids == ["2.4.2"]
+    assert "anchor-without-href" in rules
+    assert rules["anchor-without-href"].sc_ids == ["4.1.2"]
 
 
 def _chunk() -> Chunk:

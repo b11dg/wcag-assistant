@@ -138,7 +138,7 @@ Notes:
 
 ## Status and verification
 
-- Python: **141 tests** pass; ruff/format clean.
+- Python: **143 tests** pass; ruff/format clean.
 - Frontend: **20 Vitest/jest-axe** tests, **5 Playwright + axe** tests; lint and
   build pass. Playwright 1.52 + Chromium is installed for Python audit tests
   (pinned for macOS 12 compatibility); Docker/CI install Chromium as well. The UI was redesigned (light Mantine theme, landing `/` + chat
@@ -172,6 +172,8 @@ Notes:
   promising but not adopted until labels are verified.
 - Rate limit is in-memory per process; body limit checks `Content-Length`;
   retrieval is synchronous inside the async endpoint.
+- Default UI/API locale is Ukrainian (`ua`); the frontend no longer
+  auto-detects the browser language on first visit.
 - Frontend now has a landing page (`/`), chat (`/chat`) and HTML audit
   (`/audit`). The chat uses document-level scrolling with an in-flow composer
   (not sticky, so it never covers messages), refusal answers hide sources, the
@@ -181,8 +183,11 @@ Notes:
 - HTML audit v1 is implemented: `POST /api/audit`, LangGraph nodes
   (`parse_input → run_axe → retrieve_criteria → explain_and_fix →
   validate_citations`), offline Chromium + axe-core, grounded JSON explanations
-  with citation validation. React/TSX input is not supported yet; the 10–15
-  snippet audit eval set from the phase-2 plan is still to be added.
+  with citation validation. Full documents keep their missing `lang`/`<title>`
+  so axe reports them; bare `<a>` without `href` is reported by the custom
+  `anchor-without-href` rule mapped to 4.1.2. React/TSX input is not supported
+  yet; the 10–15 snippet audit eval set from the phase-2 plan is still to be
+  added.
 - Dialog/chat retrieval still uses hybrid config C/D in production even though
   eval config A (vector-only) scored best; query translation is still not wired
   into the serving path. This is why a literal `alt=""` question can retrieve
